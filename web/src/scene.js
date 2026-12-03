@@ -219,9 +219,11 @@ export function mountRadar({ canvas, labels, data, theme = 'dark', motion = true
   resize();
 
   let running = false, raf = 0, visible = true, last = 0;
-  const clock = new THREE.Clock();
+  const timer = new THREE.Timer();
+  timer.connect(document);
   function frame(now) {
-    const t = clock.getElapsedTime();
+    timer.update(now);
+    const t = timer.getElapsed();
     controls.update();
     if (motion) stepParticles(t);
     const pulse = 1 + Math.sin(t * 2) * 0.04 * (1 + state.broken * 3);
@@ -316,6 +318,7 @@ export function mountRadar({ canvas, labels, data, theme = 'dark', motion = true
     });
     labelEls.forEach((el) => el.remove());
     renderer.renderLists.dispose();
+    timer.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
   }
