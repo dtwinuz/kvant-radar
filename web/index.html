@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kvant Radar UZ — post-kvant kriptografiyaga tayyorlik</title>
+  <meta name="description" content="O'zbekiston saytlari post-kvant kriptografiyaga qanchalik tayyor: ochiq o'lchov, Mosca kalkulyatori, brauzerda ML-DSA arxiv muhri, CBOM ko'ruvchi va server sozlash retseptlari." />
+  <meta name="theme-color" content="#060b14" />
+  <meta property="og:title" content="Kvant Radar UZ" />
+  <meta property="og:description" content="O'zbekiston internetining post-kvant tayyorligi: o'lchov, vositalar va retseptlar." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060b14'/%3E%3Cpath d='M8 22V10h4v12zm6 0V6h4v16zm6 0v-8h4v8z' fill='%232ee6c5'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="kr-skip" href="#asosiy">Asosiy qismga o'tish</a>
+
+  <header class="kr-nav">
+    <a class="kr-brand" href="#top" aria-label="Kvant Radar UZ bosh sahifa">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M8 22V10h4v12zm6 0V6h4v16zm6 0v-8h4v8z" fill="currentColor"/></svg>
+      <span>Kvant Radar <em>UZ</em></span>
+    </a>
+    <nav aria-label="Bo'limlar">
+      <a href="#bayonot">Bayonot</a>
+      <a href="#sektorlar">Sektorlar</a>
+      <a href="#mosca">Mosca</a>
+      <a href="#muhr">Arxiv muhri</a>
+      <a href="#cbom">CBOM</a>
+      <a href="#retsept">Retseptlar</a>
+      <a href="#metod">Metod</a>
+    </nav>
+    <button class="kr-theme" type="button" aria-label="Mavzuni almashtirish" data-theme-toggle>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <main id="asosiy">
+    <!-- HERO / RADAR -->
+    <section id="top" class="kr-hero" aria-labelledby="kr-h1">
+      <div class="kr-stage">
+        <canvas id="kr-canvas" aria-hidden="true"></canvas>
+        <div id="kr-labels" class="kr-labels" aria-hidden="true"></div>
+        <div id="kr-fallback" class="kr-fallback" hidden></div>
+      </div>
+      <div class="kr-hero-copy">
+        <p class="kr-eyebrow"><span class="kr-dot"></span> 2026-12-02 · AQSh hukumati va 8 kompaniya bayonoti</p>
+        <h1 id="kr-h1">O'zbekiston internetining<br /><span>kvant tayyorligi</span></h1>
+        <p class="kr-lead">Har bir ustun — bitta ochiq .uz sayt. <b class="kr-c-pq">Moviy</b> ustunlar trafikni post-kvant kalit bilan himoyalaydi. <b class="kr-c-cl">Sariq</b> va <b class="kr-c-lg">qizil</b> ustunlardan chiqayotgan zarralar — bugun yozib olinib, ertaga ochilishi mumkin bo'lgan trafik.</p>
+        <dl class="kr-stats" id="kr-stats">
+          <div><dt>PQ kalit almashinuvi</dt><dd data-stat="pq">—</dd></div>
+          <div><dt>Davlat sektori</dt><dd data-stat="gov">—</dd></div>
+          <div><dt>PQ sertifikat</dt><dd data-stat="cert">—</dd></div>
+          <div><dt>O'lchangan sayt</dt><dd data-stat="hosts">—</dd></div>
+        </dl>
+      </div>
+
+      <div class="kr-qday" role="group" aria-labelledby="kr-qday-title">
+        <div class="kr-qday-head">
+          <h2 id="kr-qday-title">Q-Day simulyatori</h2>
+          <p>Yilni suring: Q-Day kelganda yig'ib olingan trafik ochiladi.</p>
+        </div>
+        <label class="kr-range">
+          <span>Yil <output id="kr-year-out">2026</output></span>
+          <input id="kr-year" type="range" min="2026" max="2040" value="2026" step="1" />
+        </label>
+        <label class="kr-select">
+          <span>Q-Day taxmini</span>
+          <select id="kr-qday">
+            <option value="2030">2030 — pessimistik</option>
+            <option value="2033" selected>2033 — o'rtacha</option>
+            <option value="2035">2035 — NIST muddati</option>
+            <option value="2040">2040 — optimistik</option>
+          </select>
+        </label>
+        <p class="kr-qday-verdict" id="kr-verdict" aria-live="polite"></p>
+      </div>
+      <p class="kr-scan-meta" id="kr-scan-meta"></p>
+    </section>
+
+    <!-- STATEMENT -->
+    <section id="bayonot" class="kr-sec" aria-labelledby="kr-bay-h">
+      <header class="kr-sec-head">
+        <p class="kr-kicker">01 · Nima bo'ldi</p>
+        <h2 id="kr-bay-h">AI kriptoanalizni tezlashtirdi — o'tish muddati qisqardi</h2>
+        <p>2026-yil 2-dekabrda AQSh hukumatining uchta idorasi va sakkizta yirik texnologiya kompaniyasi post-kvant kriptografiyaga o'tishni tezlashtirishga chaqirdi. Gap "kvant kompyuter keldi" emas: zaxira vaqtimiz kutilganidan qisqa bo'lishi mumkin.</p>
+      </header>
+
+      <div class="kr-split">
+        <ol class="kr-timeline">
+          <li><time>2024-08</time><b>NIST FIPS 203 / 204 / 205</b><span>ML-KEM, ML-DSA, SLH-DSA — yakuniy standartlar.</span></li>
+          <li><time>2025-06</time><b>Yevropa Ittifoqi yo'l xaritasi</b><span>2026 oxirigacha boshlash, 2030 gacha yuqori xavfli tizimlar, 2035 gacha hammasi.</span></li>
+          <li><time>2026-06-22</time><b>AQSh EO 14412</b><span>Federal tizimlar: PQ kalit almashinuvi 2030-12-31, PQ imzo 2031-12-31 gacha.</span></li>
+          <li><time>2026-11-30</time><b>Lattice muammolari bo'yicha AI tadqiqoti</b><span>Mualliflar fikricha ML-KEM/ML-DSA parametrlari uchun amaliy emas.</span></li>
+          <li class="kr-now"><time>2026-12-02</time><b>ONCD + NSA + CISA va 8 kompaniya</b><span>"NIST algoritmlariga iloji boricha tez o'ting."</span></li>
+          <li><time>2035</time><b>NIST IR 8547</b><span>RSA va elliptik egri kriptografiyasi taqiqlanadi.</span></li>
+        </ol>
+
+        <div class="kr-cards">
+          <article class="kr-card">
+            <h3>Hukumat bayonoti</h3>
+            <blockquote>"Recent SI advances do not present an immediate and widespread threat to that cryptography."</blockquote>
+            <p>Shunga qaramay idoralar raqamli infratuzilmani "expeditiously" yangilashga chaqiradi. Qaysi algoritm va qaysi kompaniya — aytilmagan.</p>
+          </article>
+          <article class="kr-card">
+            <h3>NSA ogohlantirishi</h3>
+            <blockquote>"Adversaries are already collecting encrypted information to decrypt once the capabilities become available."</blockquote>
+            <p>Milliy xavfsizlik tizimlari o'tishni "immediately accelerate" qilishi va CNSA 2.0 ni ustuvor qo'yishi kerak.</p>
+          </article>
+          <article class="kr-card">
+            <h3>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle</h3>
+            <p>Ikki gaplik bayonot: hukumat tavsiyasini "strongly support" qiladi va NIST post-kvant standartlariga "as soon as possible" o'tishga chaqiradi.</p>
+          </article>
+          <article class="kr-card kr-card-warn">
+            <h3>Bo'shliq: imzolar</h3>
+            <p>Dunyo avval shifrlashni ko'chirdi, imzo esa ortda qoldi. Ommaviy webda post-kvant sertifikat deyarli yo'q. Uzoq saqlanadigan imzolangan hujjatlar — e-faktura, shartnoma, reyestr — eng ko'p xavf ostida.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTORS -->
+    <section id="sektorlar" class="kr-sec" aria-labelledby="kr-sek-h">
+      <header class="kr-sec-head">
+        <p class="kr-kicker">02 · O'lchov</p>
+        <h2 id="kr-sek-h">Sektorlar bo'yicha holat</h2>
+        <p>Har bir saytga bitta oddiy TLS ulanish yuborildi (brauzer sahifani ochganda qiladigan ish bilan bir xil). Ommaviy natija faqat sektor bo'yicha umumlashtiriladi — alohida sayt nomlari e'lon qilinmaydi.</p>
+      </header>
+      <div class="kr-legend" aria-hidden="true">
+        <span><i class="kr-sw kr-sw-pq"></i>PQ kalit almashinuvi</span>
+        <span><i class="kr-sw kr-sw-opt"></i>PQ bor, lekin standart emas</span>
+        <span><i class="kr-sw kr-sw-cl"></i>TLS 1.3, klassik</span>
+        <span><i class="kr-sw kr-sw-lg"></i>TLS 1.2 yoki eski</span>
+      </div>
+      <div id="kr-sector-table" class="kr-sector-table"></div>
+    </section>
+
+    <!-- MOSCA -->
+    <section id="mosca" class="kr-sec" aria-labelledby="kr-mos-h">
+      <header class="kr-sec-head">
+        <p class="kr-kicker">03 · Mosca tengsizligi</p>
+        <h2 id="kr-mos-h">Sizning ma'lumotingiz qachon ochiladi?</h2>
+        <p>Agar <b>x</b> (ma'lumot sir qolishi kerak bo'lgan yillar) + <b>y</b> (o'tishga ketadigan yillar) &gt; <b>z</b> (Q-Day'gacha qolgan yillar) bo'lsa, siz allaqachon kechikkansiz.</p>
+      </header>
+      <div class="kr-mosca">
+        <div class="kr-mosca-controls">
+          <div class="kr-presets" role="group" aria-label="Tayyor misollar">
+            <button type="button" data-preset="10,3">E-faktura arxivi</button>
+            <button type="button" data-preset="25,4">Tibbiy karta</button>
+            <button type="button" data-preset="7,3">Bank sirlari</button>
+            <button type="button" data-preset="0.1,1">Veb sessiya</button>
+          </div>
+          <label class="kr-range"><span>x · sir qolish muddati <output id="kr-x-out"></output></span><input id="kr-x" type="range" min="0" max="30" step="0.5" value="10" /></label>
+          <label class="kr-range"><span>y · o'tish muddati <output id="kr-y-out"></output></span><input id="kr-y" type="range" min="0" max="10" step="0.5" value="3" /></label>
+          <label class="kr-range"><span>z · Q-Day'gacha <output id="kr-z-out"></output></span><input id="kr-z" type="range" min="2" max="20" step="1" value="7" /></label>
+          <p class="kr-note">Misollar — taxminiy qiymatlar, huquqiy saqlash muddati emas.</p>
+        </div>
+        <div class="kr-mosca-viz">
+          <svg id="kr-mosca-svg" viewBox="0 0 640 220" role="img" aria-labelledby="kr-mosca-title kr-mosca-desc">
+            <title id="kr-mosca-title">Mosca vaqt chizig'i</title>
+            <desc id="kr-mosca-desc">O'tish va sir qolish davri Q-Day bilan solishtiriladi.</desc>
+          </svg>
+          <p class="kr-mosca-verdict" id="kr-mosca-verdict" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEAL -->
+    <section id="muhr" class="kr-sec" aria-labelledby="kr-muhr-h">
+      <header class="kr-sec-head">
+        <p class="kr-kicker">04 · Jonli kriptografiya</p>
+        <h2 id="kr-muhr-h">E-hujjatga post-kvant arxiv muhri</h2>
+        <p>Mavjud elektron imzo o'zgarmaydi. Uning yoniga ML-DSA-65 (FIPS 204) muhri qo'shiladi: kvant kompyuter klassik imzoni soxtalashtira olsa ham, arxiv hujjat butunligini isbotlab turadi. Barcha hisob shu brauzerda bajariladi — hech narsa serverga yuborilmaydi.</p>
+      </header>
+
+      <div class="kr-seal">
+        <div class="kr-seal-doc">
+          <label for="kr-doc" class="kr-label-sm">Hujjat (sintetik e-faktura)</label>
+          <textarea id="kr-doc" spellcheck="false" rows="13"></textarea>
+          <div class="kr-btns">
+            <button type="button" class="kr-btn" id="kr-keygen">1 · Kalit yaratish</button>
+            <button type="button" class="kr-btn" id="kr-seal" disabled>2 · Muhrlash</button>
+            <button type="button" class="kr-btn kr-btn-ghost" id="kr-tamper" disabled>Summani o'zgartirish</button>
+            <button type="button" class="kr-btn kr-btn-ghost" id="kr-verify" disabled>3 · Tekshirish</button>
+          </div>
+        </div>
+        <div class="kr-seal-out">
+          <div class="kr-seal-status" id="kr-seal-status" aria-live="polite"><span>Kalit yarating</span></div>
+          <dl class="kr-kv" id="kr-seal-kv"></dl>
+          <details class="kr-details">
+            <summary>Muhr JSON'i</summary>
+            <pre id="kr-seal-json" class="kr-pre"></pre>
+            <button type="button" class="kr-btn kr-btn-ghost" id="kr-seal-dl" disabled>Yuklab olish</button>
+          </details>
+          <details class="kr-details">
+            <summary>CLI'da qo'yilgan muhrni tekshirish</summary>
+            <p class="kr-note">.NET CLI (<code>pqseal seal</code>) yaratgan muhr JSON'ini qo'ying. Hujjat matni yuqoridagi maydon bilan bir xil bo'lishi kerak.</p>
+            <textarea id="kr-ext-seal" rows="5" spellcheck="false" placeholder='{"v":1,"alg":"ML-DSA-65",...}'></textarea>
+            <button type="button" class="kr-btn kr-btn-ghost" id="kr-ext-verify">Tekshirish</button>
+            <p id="kr-ext-result" class="kr-note" aria-live="polite"></p>
+          </details>
+        </div>
+      </div>
+
+      <div class="kr-kem">
+        <div>
+          <h3>ML-KEM-768 kalit almashinuvi</h3>
+          <p>TLS'dagi hybrid <code>X25519MLKEM768</code> guruhining post-kvant yarmi. Ikki tomon bir xil sirga keladi, tinglovchi esa kvant kompyuter bilan ham uni tiklay olmaydi.</p>
+          <button type="button" class="kr-btn" id="kr-kem-run">Qo'l siqishni bajarish</button>
+        </div>
+        <div class="kr-kem-out" id="kr-kem-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CBOM -->
+    <section id="cbom" class="kr-sec" aria-labelledby="kr-cbom-h">
+      <header class="kr-sec-head">
+        <p class="kr-kicker">05 · Inventar</p>
+        <h2 id="kr-cbom-h">Kriptografik BOM: o'tish shu yerdan boshlanadi</h2>
+        <p>Har bir yo'l xaritasining birinchi qadami — qaysi kodda qaysi algoritm ishlatilishini bilish. <code>cbom</code> vositasi manba kodni skanerlab CycloneDX 1.6 CBOM yaratadi. Faylni shu yerga tashlang yoki namunani ko'ring: fayl brauzerdan chiqmaydi.</p>
+      </header>
+      <div class="kr-cbom">
+        <div class="kr-drop" id="kr-drop" tabindex="0" role="button" aria-label="CBOM JSON faylini tanlash">
+          <input type="file" id="kr-cbom-file" accept=".json,application/json" hidden />
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3v12m0-12-4 4m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>cbom.json</b> ni tashlang yoki bosing</span>
+          <button type="button" class="kr-btn kr-btn-ghost" id="kr-cbom-sample">Namunani ochish</button>
+        </div>
+        <div id="kr-cbom-out" class="kr-cbom-out"></div>
+      </div>
+      <pre class="kr-pre kr-cmd"><code>go run ./cbom -root ./mening-loyiham -out cbom.json -md cbom.md</code></pre>
+    </section>
+
+    <!-- RECIPES -->
+    <section id="retsept" class="kr-sec" aria-labelledby="kr-ret-h">
+      <header class="kr-sec-head">
+        <p class="kr-kicker">06 · Bugun nima qilish kerak</p>
+        <h2 id="kr-ret-h">Server sozlash retseptlari</h2>
+        <p>Ko'p saytlar uchun hybrid post-kvant TLS — bitta konfig qatori. Avval TLS 1.3 ni yoqing: PQ kalit almashinuvi faqat TLS 1.3 da ishlaydi.</p>
+      </header>
+      <div class="kr-tabs" role="tablist" aria-label="Server turi" id="kr-tabs"></div>
+      <div class="kr-tabpanel" id="kr-tabpanel" role="tabpanel"></div>
+    </section>
+
+    <!-- METHOD -->
+    <section id="metod" class="kr-sec" aria-labelledby="kr-met-h">
+      <header class="kr-sec-head">
+        <p class="kr-kicker">07 · Metod va manbalar</p>
+        <h2 id="kr-met-h">Qanday o'lchandi</h2>
+      </header>
+      <div class="kr-method">
+        <div>
+          <h3>Baho (0–100)</h3>
+          <table class="kr-table">
+            <thead><tr><th>Mezon</th><th>Ball</th></tr></thead>
+            <tbody>
+              <tr><td>Hybrid PQ kalit almashinuvi tanlangan</td><td>50</td></tr>
+              <tr><td>PQ qo'llanadi, lekin standart emas</td><td>40</td></tr>
+              <tr><td>TLS 1.3 / TLS 1.2</td><td>20 / 8</td></tr>
+              <tr><td>Sertifikat kaliti: PQ / ECDSA, RSA ≥3072 / RSA 2048</td><td>15 / 12 / 8</td></tr>
+              <tr><td>SHA-1/MD5 imzosiz sertifikat</td><td>5</td></tr>
+              <tr><td>Ishonchli zanjir</td><td>10</td></tr>
+            </tbody>
+          </table>
+          <p class="kr-note">A ≥ 85 · B ≥ 70 · C ≥ 50 · D ≥ 35 · F &lt; 35</p>
+        </div>
+        <div>
+          <h3>Odob</h3>
+          <ul class="kr-list">
+            <li>Har saytga bitta TLS ulanish, 443-port, sekin navbat bilan. Zaiflik qidirilmaydi.</li>
+            <li>Ommaviy sahifada faqat sektor yig'indisi. Sayt egalari o'z natijasini yopiq so'rov bilan olishi mumkin.</li>
+            <li>Bitta tarmoqdan bitta o'lchov: CDN va geografiya natijaga ta'sir qilishi mumkin.</li>
+          </ul>
+          <h3>Manbalar</h3>
+          <ul class="kr-list kr-sources">
+            <li><a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" rel="noopener">Joint statement on transition to post-quantum cryptography (2026-12-02)</a></li>
+            <li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="noopener">The Record: ONCD, NSA, CISA bayonoti</a></li>
+            <li><a href="https://www.digitaltrends.com/computing/your-passwords-and-private-chats-are-why-the-us-wants-post-quantum-encryption-sooner/" rel="noopener">Digital Trends: EO 14412, NIST IR 8547</a></li>
+            <li><a href="https://vanja.io/post-quantum-joint-statement/" rel="noopener">vanja.io: bayonot tahlili va bo'shliqlar</a></li>
+            <li><a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography" rel="noopener">EU coordinated implementation roadmap</a></li>
+            <li><a href="https://csrc.nist.gov/pubs/fips/204/final" rel="noopener">NIST FIPS 204 (ML-DSA)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>O'zingiz o'lchang</h3>
+          <pre class="kr-pre"><code># O'z saytlaringiz ro'yxati bilan
+go run ./scanner -targets targets.json \
+  -out scan.json -public radar.json
+
+# OpenSSL 3.5+ bilan tez tekshiruv
+openssl s_client -connect example.uz:443 \
+  -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 \
+  | grep -i "negotiated"</code></pre>
+          <p class="kr-note">Vositalar ochiq kodli: <code>scanner</code>, <code>cbom</code> (Go), <code>pqseal</code> (.NET, .NET Framework 4.6.1 bilan ham kompilyatsiya bo'ladi).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kr-foot">
+    <p>Kvant Radar UZ · dtwin · ma'lumot <span id="kr-foot-date"></span> holatiga</p>
+    <p>Bu sahifa hech qanday ma'lumot yig'maydi; kriptografiya demolari faqat brauzeringizda ishlaydi.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

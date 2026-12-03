@@ -1,0 +1,388 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:6f0bd945-39f2-2fc7-fdc8-989e5adcd81e",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "name": "demo-shop",
+      "type": "application"
+    },
+    "timestamp": "2026-12-03T11:10:52Z",
+    "tools": {
+      "components": [
+        {
+          "name": "kvant-radar cbom",
+          "type": "application",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "crypto/ecc",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 7
+          },
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 28,
+            "additionalContext": "public bool VerifyPartnerWebhook(byte[] body, byte[] sig, ECDsa partnerKey)"
+          },
+          {
+            "location": "web/checkout.js",
+            "line": 4,
+            "additionalContext": "return crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, data);"
+          }
+        ]
+      },
+      "name": "ECDSA / ECDH (elliptik egri)",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "quantum-broken"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "3"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "3"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "Imzo: ML-DSA-65; kalit kelishuvi: X25519MLKEM768 hybrid."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/rsa",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "pke"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 23,
+            "additionalContext": "public byte[] SignApiRequest(byte[] body, RSA key)"
+          }
+        ]
+      },
+      "name": "RSA",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "quantum-broken"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "Shifrlash: ML-KEM-768 (hybrid X25519MLKEM768). Imzo: ML-DSA-65, o'tish davrida klassik + ML-DSA ikki imzo."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/tls-old",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 6
+          },
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 13,
+            "additionalContext": "ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11;"
+          }
+        ]
+      },
+      "name": "Eski TLS/SSL (SSL3, TLS 1.0/1.1)",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "classically-weak"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "2"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "2"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "Kamida TLS 1.2, maqsad TLS 1.3 + X25519MLKEM768."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/sha1",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "web/checkout.js",
+            "line": 9,
+            "additionalContext": "return sha1(url);"
+          }
+        ]
+      },
+      "name": "SHA-1",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "classically-weak"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "SHA-384 yoki SHA-512 (kamida SHA-256)."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/tls12",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 6
+          },
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 13,
+            "additionalContext": "ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11;"
+          }
+        ]
+      },
+      "name": "TLS 1.2",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "review"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "2"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "2"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "TLS 1.3 ni yoqing: PQ kalit almashinuvi faqat TLS 1.3 da."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/pkcs7",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "signature"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 18,
+            "additionalContext": "var cms = new SignedCms(new ContentInfo(invoiceXml), detached: true);"
+          }
+        ]
+      },
+      "name": "PKCS#7 / CMS imzolangan hujjat",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "review"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "Imzo algoritmi sertifikatga bog'liq; uzoq saqlanadigan hujjatlarga PQ kontr-imzo (pqseal)."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/x509",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 16,
+            "additionalContext": "public byte[] SignDetached(byte[] invoiceXml, X509Certificate2 cert)"
+          }
+        ]
+      },
+      "name": "X.509 sertifikat bilan ishlash",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "review"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "Sertifikat kalit turini tekshiring; kripto-chaqqonlik: algoritmni konfigdan tanlash imkonini tayyorlang."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/sha256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "nistQuantumSecurityLevel": 2,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 25,
+            "additionalContext": "return key.SignData(body, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);"
+          },
+          {
+            "location": "src/Billing/InvoiceSigner.cs",
+            "line": 30,
+            "additionalContext": "return partnerKey.VerifyData(body, sig, HashAlgorithmName.SHA256);"
+          }
+        ]
+      },
+      "name": "SHA-256 / HMAC-SHA256",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "grover-reduced"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "2"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "Yangi uzoq muddatli imzolar uchun SHA-384+."
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "crypto/tls13",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 6
+          }
+        ]
+      },
+      "name": "TLS 1.3",
+      "properties": [
+        {
+          "name": "kvant-radar:risk",
+          "value": "grover-reduced"
+        },
+        {
+          "name": "kvant-radar:occurrences",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:files",
+          "value": "1"
+        },
+        {
+          "name": "kvant-radar:fix",
+          "value": "X25519MLKEM768 guruhini yoqing (OpenSSL 3.5+, Go 1.24+, nginx/Caddy yangi)."
+        }
+      ],
+      "type": "cryptographic-asset"
+    }
+  ]
+}
