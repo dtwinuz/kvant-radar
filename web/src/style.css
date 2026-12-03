@@ -39,7 +39,7 @@ button { font: inherit; }
 .kr-nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 var(--kr-gutter); background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); }
 .kr-brand { display: flex; gap: 10px; align-items: center; color: var(--text); text-decoration: none; font-weight: 650; font-family: var(--kr-display); letter-spacing: -.01em; }
 .kr-brand svg { color: var(--pq); flex: none; }
-.kr-brand em { font-style: normal; color: var(--pq); }
+.kr-brand em { font-style: normal; color: color-mix(in srgb, var(--pq) 72%, var(--text)); }
 .kr-mark-beam { transform-box: view-box; transform-origin: 16px 16px; animation: kr-sweep 4.5s linear infinite; }
 .kr-brand:hover .kr-mark-beam { animation-duration: 1.2s; }
 @keyframes kr-sweep { to { transform: rotate(1turn); } }
