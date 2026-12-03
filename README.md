@@ -2,6 +2,10 @@
 
 O'zbekiston internetining post-kvant kriptografiyaga tayyorligini o'lchaydigan, tushuntiradigan va tuzatishga yordam beradigan ochiq vositalar to'plami.
 
+**Jonli sayt: https://pqc.dtwin.uz**
+
+Deploy: `bash deploy/deploy.sh` (faqat toza `origin/main`; `/opt/kvant-radar-site` → `kvant-radar-site:80`, edge: dtwinuz/dtwin `deploy/Caddyfile`).
+
 2026-12-02 da AQSh hukumatining uchta idorasi (ONCD, NSA, CISA) va sakkizta kompaniya (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) NIST post-kvant algoritmlariga iloji boricha tez o'tishga chaqirdi. Bu loyiha shu chaqiriqni mahalliy amaliyotga aylantiradi.
 
 | Qism | Nima qiladi | Til |

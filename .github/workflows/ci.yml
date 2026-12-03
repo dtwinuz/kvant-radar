@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: go vet
+        run: |
+          (cd scanner && go vet ./...)
+          (cd cbom && go vet ./...)
+
+      - name: cbom on the demo app
+        run: cd cbom && go run . -root ../examples/demo-shop -out /tmp/cbom.json -md /tmp/cbom.md && grep -q '"bomFormat": "CycloneDX"' /tmp/cbom.json
+
+      - name: pqseal build + selftest
+        run: |
+          dotnet build pqseal/PqSeal.csproj -c Release -nologo
+          dotnet run --project pqseal/PqSeal.csproj -c Release --no-build -- selftest
+
+      - name: pqseal core compiles for .NET Framework 4.6.1
+        run: dotnet build pqseal/netfx-check/NetFxCheck.csproj -c Release -nologo
+
+      - name: web build
+        run: cd web && npm ci --no-audit --no-fund && npm run build
+
+      - name: seal interop (browser code <-> .NET)
+        run: cd web && node scripts/crosscheck.mjs ../pqseal/PqSeal.csproj
+
+      - name: public data has no host names
+        run: "! grep -E '\\.uz\"' web/public/data/radar.json"
