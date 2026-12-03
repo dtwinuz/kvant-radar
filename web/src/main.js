@@ -25,15 +25,13 @@ $('[data-theme-toggle]').addEventListener('click', () => {
   theme = theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = theme;
   localStorage.setItem('kr-theme', theme);
-  radar?.setTheme(theme);
 });
 
-// ---------- reveal ----------
-const revealIO = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('kr-in'), revealIO.unobserve(e.target))),
-  { rootMargin: '0px 0px -10% 0px' },
-);
-document.querySelectorAll('.kr-sec-head, .kr-card, .kr-timeline li, .kr-seal, .kr-kem, .kr-mosca, .kr-cbom, .kr-method > div').forEach((el) => revealIO.observe(el));
+// run once when a section comes near the viewport
+const whenNear = (el, fn) => {
+  const io = new IntersectionObserver(([e]) => e.isIntersecting && (io.disconnect(), fn()), { rootMargin: '400px 0px' });
+  io.observe(el);
+};
 
 // ---------- radar data ----------
 async function loadRadar() {
@@ -46,9 +44,15 @@ async function loadRadar() {
 function renderStats(data) {
   const t = data.total;
   const gov = data.sectors.find((s) => s.sector === 'davlat');
+  if (gov) {
+    const n = gov.pq_key_exchange;
+    $('#kr-hook').innerHTML =
+      n === 0
+        ? `<b>${gov.reachable}</b> ta davlat saytidan <b class="kr-bad">birortasi ham</b> post-kvant himoyada emas.`
+        : `<b>${gov.reachable}</b> ta davlat saytidan faqat <b class="kr-warn">${n}</b> tasi post-kvant himoyada.`;
+  }
   const items = {
     pq: { v: pct(t.pq_key_exchange, t.reachable), suf: '%', sub: `${t.pq_key_exchange} / ${t.reachable}` },
-    gov: { v: gov ? gov.pq_key_exchange : 0, suf: ` / ${gov ? gov.reachable : 0}`, sub: 'PQ sayt' },
     cert: { v: t.pq_cert, suf: '', sub: `${t.reachable} saytdan` },
     hosts: { v: t.reachable, suf: '', sub: `${data.sectors.length} sektor` },
   };
@@ -131,6 +135,9 @@ function setupQday(data) {
 }
 
 async function initRadar() {
+  const saveData = navigator.connection?.saveData;
+  const sceneP = saveData ? Promise.reject(new Error('savedata')) : import('./scene.js');
+  sceneP.catch(() => {});
   let data;
   try {
     data = await loadRadar();
@@ -142,9 +149,9 @@ async function initRadar() {
   renderSectors(data);
   const canvas = $('#kr-canvas');
   try {
-    const mod = await import('./scene.js');
-    if (!mod.webglOK()) throw new Error('nowebgl');
-    radar = mod.mountRadar({ canvas, labels: $('#kr-labels'), data, theme, motion: motionOK() });
+    const mod = await sceneP;
+    radar = mod.mountRadar({ canvas, labels: $('#kr-labels'), data, motion: motionOK() });
+    canvas.classList.add('kr-ready');
     canvas.addEventListener('kr-lost', () => {
       radar?.dispose();
       radar = null;
@@ -230,6 +237,9 @@ function setupSeal() {
   const row = (k, v) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
   const metrics = {};
   const renderKV = () => (kv.innerHTML = Object.entries(metrics).map(([k, v]) => row(k, v)).join(''));
+  metrics['Ochiq kalit'] = `1 952 B <small>FIPS 204 · ECDSA P-256: 64 B</small>`;
+  metrics['Imzo'] = `3 309 B <small>FIPS 204 · ECDSA P-256: ~72 B</small>`;
+  renderKV();
 
   bKey.addEventListener('click', async () => {
     stat('kr-busy', 'Kalit yaratilmoqda…');
@@ -248,7 +258,7 @@ function setupSeal() {
     const t = performance.now();
     sealObj = c.seal(doc.value, 'faktura-TEST-2026-0001.json', key);
     metrics['Muhrlash'] = `${(performance.now() - t).toFixed(1)} ms`;
-    metrics['Muhr (imzo)'] = `${c.unb64(sealObj.sig).length.toLocaleString('uz')} B <small>ECDSA P-256: ~72 B</small>`;
+    metrics['Imzo'] = `${c.unb64(sealObj.sig).length.toLocaleString('uz')} B <small>ECDSA P-256: ~72 B</small>`;
     metrics['SHA-512'] = `<code>${esc(sealObj.digest.slice(0, 22))}…</code>`;
     renderKV();
     pre.textContent = JSON.stringify(sealObj, null, 2);
@@ -295,18 +305,24 @@ function setupSeal() {
     out.textContent = r.ok ? '✓ CLI muhri brauzerda tasdiqlandi.' : `✗ Tasdiqlanmadi (${r.reason}).`;
   });
 
+  const kemFlow = (pk, ct, ss, ok, note) => `
+      <div class="kr-kem-flow">
+        <div><b>Bob</b><span>ochiq kalit</span><code>${pk} B</code></div>
+        <svg viewBox="0 0 60 12" aria-hidden="true"><path class="kr-flow-line" d="M0 6h56m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><b>Alisa</b><span>shifrmatn</span><code>${ct} B</code></div>
+        <svg viewBox="0 0 60 12" aria-hidden="true"><path class="kr-flow-line" d="M60 6H4m6-5-6 5 6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><b>Umumiy sir</b><span>${ss} B</span><code>${ok}</code></div>
+      </div>
+      <p class="kr-note">${note}</p>`;
+  $('#kr-kem-out').innerHTML = kemFlow('1 184', '1 088', 32, '?', 'FIPS 203 o\'lchamlari. Tugmani bossangiz, shu brauzerda haqiqiy kalitlar yaratiladi. X25519 ochiq kaliti: 32 B.');
   $('#kr-kem-run').addEventListener('click', async () => {
     const c = await lib();
     const r = c.kemRoundTrip();
-    $('#kr-kem-out').innerHTML = `
-      <div class="kr-kem-flow">
-        <div><b>Bob</b><span>ochiq kalit</span><code>${r.publicKey.toLocaleString('uz')} B</code></div>
-        <svg viewBox="0 0 60 12" aria-hidden="true"><path d="M0 6h56m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <div><b>Alisa</b><span>shifrmatn</span><code>${r.cipherText.toLocaleString('uz')} B</code></div>
-        <svg viewBox="0 0 60 12" aria-hidden="true"><path d="M60 6H4m6-5-6 5 6 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <div><b>Umumiy sir</b><span>${r.secret} B</span><code>${r.same ? '✓ teng' : '✗ farq'}</code></div>
-      </div>
-      <p class="kr-note">Alisa: <code>${c.hex(r.aliceSecret, 12)}…</code> · Bob: <code>${c.hex(r.bobSecret, 12)}…</code> · ${r.ms.toFixed(1)} ms · X25519 ochiq kaliti: 32 B</p>`;
+    const out = $('#kr-kem-out');
+    out.innerHTML = kemFlow(r.publicKey.toLocaleString('uz'), r.cipherText.toLocaleString('uz'), r.secret, r.same ? '✓ teng' : '✗ farq', `Alisa: <code>${c.hex(r.aliceSecret, 12)}…</code> · Bob: <code>${c.hex(r.bobSecret, 12)}…</code> · ${r.ms.toFixed(1)} ms · X25519 ochiq kaliti: 32 B`);
+    out.classList.remove('kr-live');
+    void out.offsetWidth;
+    out.classList.add('kr-live');
   });
 }
 
@@ -385,8 +401,7 @@ function setupCBOM() {
       $('#kr-cbom-out').innerHTML = `<p class="kr-note kr-bad">JSON o'qilmadi.</p>`;
     }
   });
-  drop.addEventListener('click', (e) => e.target.id !== 'kr-cbom-sample' && file.click());
-  drop.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), file.click()));
+  $('#kr-cbom-pick').addEventListener('click', () => file.click());
   file.addEventListener('change', () => file.files[0] && read(file.files[0]));
   drop.addEventListener('dragover', (e) => (e.preventDefault(), drop.classList.add('kr-over')));
   drop.addEventListener('dragleave', () => drop.classList.remove('kr-over'));
@@ -395,11 +410,12 @@ function setupCBOM() {
     drop.classList.remove('kr-over');
     e.dataTransfer.files[0] && read(e.dataTransfer.files[0]);
   });
-  $('#kr-cbom-sample').addEventListener('click', async (e) => {
-    e.stopPropagation();
+  const sample = async () => {
     const r = await fetch(`${import.meta.env.BASE_URL}data/sample-cbom.json`);
     renderCBOM(await r.json(), 'namuna');
-  });
+  };
+  $('#kr-cbom-sample').addEventListener('click', sample);
+  whenNear($('#cbom'), () => !$('#kr-cbom-out').childElementCount && sample().catch(() => {}));
 }
 
 // ---------- recipes ----------
@@ -490,7 +506,7 @@ function setupRecipes() {
     tabs.querySelectorAll('[role=tab]').forEach((b, j) => (b.setAttribute('aria-selected', j === i), (b.tabIndex = j === i ? 0 : -1)));
     panel.setAttribute('aria-labelledby', `kr-tab-${r.id}`);
     panel.innerHTML = `<p>${r.need}</p><div class="kr-code"><button type="button" class="kr-copy" aria-label="Nusxa olish">Nusxa</button><pre class="kr-pre"><code></code></pre></div>`;
-    panel.querySelector('code').textContent = r.code;
+    panel.querySelector('pre code').textContent = r.code;
     panel.querySelector('.kr-copy').addEventListener('click', async (e) => {
       await navigator.clipboard?.writeText(r.code);
       e.target.textContent = 'Olindi ✓';
@@ -507,6 +523,19 @@ function setupRecipes() {
     if (n >= 0) (show(n), tabs.children[n].focus());
   });
   show(0);
+  document.querySelectorAll('[data-open-tab]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const i = RECIPES.findIndex((r) => r.id === a.dataset.openTab);
+      if (i >= 0) show(i);
+    }),
+  );
+  document.querySelectorAll('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      await navigator.clipboard?.writeText($(b.dataset.copy).textContent);
+      b.textContent = 'Olindi ✓';
+      setTimeout(() => (b.textContent = 'Nusxa'), 1500);
+    }),
+  );
 }
 
 initRadar();

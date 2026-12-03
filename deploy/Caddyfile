@@ -14,8 +14,11 @@
 	@data path /data/*
 	header @data Cache-Control "public, max-age=300"
 
-	@html path / /index.html /version.txt
+	@html path / /index.html /version.txt /404.html
 	header @html Cache-Control "no-cache"
+
+	@meta path /favicon.svg /apple-touch-icon.png /og.png /robots.txt /sitemap.xml
+	header @meta Cache-Control "public, max-age=86400"
 
 	header {
 		# style 'unsafe-inline': segment widths are set as inline style attributes
@@ -25,9 +28,13 @@
 		-Server
 	}
 
-	file_server
+	# dist/ holds .zst/.br/.gz siblings (scripts/precompress.mjs)
+	file_server {
+		precompressed zstd br gzip
+	}
 
 	handle_errors 404 {
-		redir * / 302
+		rewrite * /404.html
+		file_server
 	}
 }
