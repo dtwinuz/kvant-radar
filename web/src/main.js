@@ -505,7 +505,7 @@ function setupRecipes() {
     const r = RECIPES[i];
     tabs.querySelectorAll('[role=tab]').forEach((b, j) => (b.setAttribute('aria-selected', j === i), (b.tabIndex = j === i ? 0 : -1)));
     panel.setAttribute('aria-labelledby', `kr-tab-${r.id}`);
-    panel.innerHTML = `<p>${r.need}</p><div class="kr-code"><button type="button" class="kr-copy" aria-label="Nusxa olish">Nusxa</button><pre class="kr-pre"><code></code></pre></div>`;
+    panel.innerHTML = `<p>${r.need}</p><div class="kr-code"><button type="button" class="kr-copy" aria-label="Nusxa olish">Nusxa</button><pre class="kr-pre" tabindex="0"><code></code></pre></div>`;
     panel.querySelector('pre code').textContent = r.code;
     panel.querySelector('.kr-copy').addEventListener('click', async (e) => {
       await navigator.clipboard?.writeText(r.code);

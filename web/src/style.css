@@ -19,7 +19,7 @@
   --bg: #f3f6fa; --bg2: #e9eef5; --surface: #ffffff; --surface2: #f5f8fb; --line: #d9e2ec;
   --text: #0b1726; --muted: #4a5c72; --faint: #5f7187;
   --pq: #0b7f6c; --on-pq: #ffffff; --opt: #1d6aa8; --warn: #8a5c00; --bad: #c2341f; --violet: #5144c9;
-  --glass: rgba(255, 255, 255, .86); --shadow: 0 20px 50px rgba(20, 40, 70, .12);
+  --glass: rgba(255, 255, 255, .95); --shadow: 0 20px 50px rgba(20, 40, 70, .12);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
