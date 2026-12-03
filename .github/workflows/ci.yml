@@ -33,7 +33,10 @@ jobs:
           (cd cbom && go vet ./...)
 
       - name: cbom on the demo app
-        run: cd cbom && go run . -root ../examples/demo-shop -out /tmp/cbom.json -md /tmp/cbom.md && grep -q '"bomFormat": "CycloneDX"' /tmp/cbom.json
+        run: |
+          cd cbom
+          go run . -root ../examples/demo-shop -out /tmp/cbom.json -md /tmp/cbom.md
+          grep -q '"bomFormat": "CycloneDX"' /tmp/cbom.json
 
       - name: pqseal build + selftest
         run: |
@@ -50,4 +53,5 @@ jobs:
         run: cd web && node scripts/crosscheck.mjs ../pqseal/PqSeal.csproj
 
       - name: public data has no host names
-        run: "! grep -E '\\.uz\"' web/public/data/radar.json"
+        run: |
+          if grep -E '\.uz"' web/public/data/radar.json; then exit 1; fi
