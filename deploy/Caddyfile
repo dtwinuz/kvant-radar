@@ -14,7 +14,7 @@
 	@data path /data/*
 	header @data Cache-Control "public, max-age=300"
 
-	@html path / /index.html /version.txt /404.html
+	@html path / /index.html /maktab/ /maktab/index.html /version.txt /404.html
 	header @html Cache-Control "no-cache"
 
 	@meta path /favicon.svg /apple-touch-icon.png /og.png /robots.txt /sitemap.xml

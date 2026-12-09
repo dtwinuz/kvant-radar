@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kripto maktab — RSA, elliptik egri va post-kvant: noldan qahramongacha</title>
+  <meta name="description" content="RSA, elliptik egri chiziqlar va post-kvant kriptografiyani noldan tushuntiruvchi interaktiv maktab: brauzerda ishlaydigan demolar, 2026-yil dekabr voqealari bo'yicha manbali holat kuzatuvchisi va O'zbekiston uchun amaliy qadamlar." />
+  <meta name="theme-color" content="#060b14" />
+  <link rel="canonical" href="https://pqc.dtwin.uz/maktab/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pqc.dtwin.uz/maktab/" />
+  <meta property="og:title" content="Kripto maktab: noldan qahramongacha" />
+  <meta property="og:description" content="RSA nima, elliptik egri nima, dekabr 2026 da nima bo'ldi va siz nima qilishingiz kerak: interaktiv, manbali, o'zbek tilida." />
+  <meta property="og:locale" content="uz_UZ" />
+  <meta property="og:site_name" content="Kvant Radar UZ" />
+  <meta property="og:image" content="https://pqc.dtwin.uz/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Kripto maktab: RSA, elliptik egri va post-kvant kriptografiya","description":"Noldan boshlovchilar uchun interaktiv kurs: shifrlash, ochiq kalit, RSA, raqamli imzo, elliptik egri, kvant tahdidi, panjara kriptografiyasi va 2026 holati.","inLanguage":"uz","url":"https://pqc.dtwin.uz/maktab/","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"Kvant Radar UZ","url":"https://pqc.dtwin.uz/"}}</script>
+</head>
+<body>
+  <a class="mk-skip" href="#asosiy">Asosiy qismga o'tish</a>
+  <canvas id="mk-canvas" aria-hidden="true"></canvas>
+  <div class="mk-veil" aria-hidden="true"></div>
+
+  <header class="mk-nav">
+    <a class="mk-brand" href="../" aria-label="Kvant Radar UZ bosh sahifa">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6"/><circle cx="21.5" cy="10" r="2" fill="currentColor"/></svg>
+      <span>Kvant Radar <em>UZ</em></span><span class="mk-brand-sub">/ Kripto maktab</span>
+    </a>
+    <div class="mk-level" aria-live="polite" title="Siz o'qiyotgan bob darajasi">
+      <span class="mk-level-n">Daraja <b id="mk-level">0</b>/7</span><span id="mk-level-name">Yangi boshlovchi</span>
+    </div>
+    <a class="mk-nav-cta" href="#holat">Hozirgi holat</a>
+    <button class="mk-theme" type="button" aria-label="Mavzuni almashtirish" data-theme-toggle>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+    <div id="mk-progress" class="mk-progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <nav class="mk-toc" aria-label="Boblar">
+    <a href="#top">Kirish</a>
+    <a href="#sir">1 · Sir nima</a>
+    <a href="#kalit">2 · Kalit muammosi</a>
+    <a href="#eshik">3 · Bir tomonlama eshik</a>
+    <a href="#rsa">4 · RSA</a>
+    <a href="#imzo">5 · Imzo</a>
+    <a href="#egri">6 · Elliptik egri</a>
+    <a href="#uzunlik">7 · Kalit uzunligi</a>
+    <a href="#kvant">8 · Kvant</a>
+    <a href="#yigim">9 · Hozir yig', keyin och</a>
+    <a href="#panjara">10 · Post-kvant</a>
+    <a href="#holat">11 · Hozirgi holat</a>
+    <a href="#qollanish">12 · Qayerda xavf</a>
+    <a href="#uzb">13 · O'zbekiston va siz</a>
+    <a href="#imtihon">Imtihon</a>
+  </nav>
+
+  <main id="asosiy">
+    <!-- HERO -->
+    <section id="top" class="mk-hero" data-shape="lock" data-level="0" aria-labelledby="mk-h1">
+      <div class="mk-hero-copy">
+        <p class="mk-eyebrow"><span class="mk-live"></span>Holat yangilangan: <time datetime="2026-12-09">9 dekabr 2026</time></p>
+        <h1 id="mk-h1">Internetni qaysi <em>qulf</em> himoya qiladi va u nega <em>almashmoqda</em></h1>
+        <p class="mk-lead">Dekabr boshida AQSh hukumati, Google, Anthropic va OpenAI kriptografiya haqida ketma-ket bayonot berdi. Yangiliklar RSA, P-256, ECC, post-kvant kabi so'zlarga to'la. Bu maktab ularni noldan, formulasiz boshlab tushuntiradi. Har bobda brauzeringizda ishlaydigan jonli tajriba bor.</p>
+        <div class="mk-cta">
+          <a class="mk-btn mk-btn-lg" href="#sir">Noldan boshlash</a>
+          <a class="mk-btn mk-btn-lg mk-btn-ghost" href="#holat">Faqat hozirgi holat</a>
+        </div>
+        <div class="mk-tldr">
+          <h2>Qisqasi, 30 soniyada</h2>
+          <ul>
+            <li><b class="mk-c-ok">RSA-2048 buzilmagan.</b> Bu haqdagi gaplar mish-mish: FT manbalari va NSA kiberxavfsizlik sobiq rahbari Rob Joyce buni rad etgan.</li>
+            <li><b class="mk-c-risk">Elliptik egrilarning bir qismi shubha ostida.</b> AI laboratoriyalari zaiflik topdi, lekin qaysi egri ekanini aytmadi. Rasman "xavfsiz emas" deyilgani faqat BN254.</li>
+            <li><b class="mk-c-ok">Post-kvant standartlar (ML-KEM, ML-DSA) bunga aloqasiz</b> va ishonchli deb qolmoqda.</li>
+            <li><b>Siz uchun:</b> brauzer, telefon va ilovalarni yangilang. Ular post-kvant himoyani o'zi yoqadi.</li>
+          </ul>
+        </div>
+      </div>
+      <a class="mk-scroll-hint" href="#sir">Pastga suring</a>
+    </section>
+
+    <!-- 1 -->
+    <section id="sir" class="mk-ch" data-shape="lock" data-level="0" aria-labelledby="h-sir">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">01 · Yangi boshlovchi</p>
+        <h2 id="h-sir">Sir nima va kalit nima</h2>
+        <p><b>Shifrlash</b>: matnni begona o'qiy olmaydigan ko'rinishga keltirish. <b>Kalit</b>: shifrlash va ochish uchun kerak bo'ladigan kichik sir. Algoritm hammaga ma'lum bo'lishi mumkin, kalit esa yo'q.</p>
+        <p>2000 yil avvalgi eng oddiy misol: Sezar shifri. Har harfni alifbo bo'ylab bir necha qadam suramiz. Kalit — qadamlar soni.</p>
+        <div class="mk-analogy"><b>O'xshatish</b>Algoritm — qulf turi, kalit — kalitning tishlari. Qulf tuzilishini hamma bilsa ham, aynan sizning kalitingiz bo'lmasa eshik ochilmaydi.</div>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="caesar"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> Sezar shifrida atigi 26 ta kalit bor, kompyuter hammasini bir zumda sinaydi. Zamonaviy kalitlarda variantlar soni 2<sup>128</sup> va undan ko'p: bu koinotdagi atomlar sonidan ham katta.</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="kalit" class="mk-ch" data-shape="primes" data-level="1" aria-labelledby="h-kalit">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">02 · Shogird</p>
+        <h2 id="h-kalit">Kalitni begona eshitib turganda qanday berish mumkin?</h2>
+        <p>Siz bankingiz bilan oldindan uchrashmagansiz, lekin internet orqali birinchi soniyadan sir gaplashasiz. Umumiy kalit qayerdan keladi? 1976 yilda Diffie va Hellman javob topdi: <b>ochiq kanalda ham umumiy sir yaratish mumkin</b>.</p>
+        <p>Buning uchun "bir tomonlama" amal kerak: bajarish oson, orqaga qaytarish qiyin. Rang aralashtirish shunday: aralashtirish oson, aralashmadan asl ranglarni ajratish deyarli imkonsiz.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="paint"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> har HTTPS ulanish boshida aynan shunday kalit kelishuvi bo'ladi. Bugun bu X25519 yoki P-256 egri chiziqlari bilan qilinadi, zamonaviy brauzerlarda esa ularga post-kvant ML-KEM qo'shilgan.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="eshik" class="mk-ch" data-shape="product" data-level="2" aria-labelledby="h-eshik">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">03 · Kalit egasi</p>
+        <h2 id="h-eshik">Bir tomonlama eshik: ko'paytirish oson, ajratish qiyin</h2>
+        <p><b>Tub son</b> faqat 1 ga va o'ziga bo'linadi: 2, 3, 5, 7, 11, 13… Ikki katta tub sonni ko'paytirish bir zumda bajariladi. Natijadan qaytib o'sha ikki sonni topish (<b>faktorlash</b>) esa son kattalashgan sari dahshatli tez qiyinlashadi.</p>
+        <p>O'zingiz sinab ko'ring: brauzeringiz haqiqiy tub sonlar yaratadi, ko'paytiradi, keyin natijani ajratishga urinadi.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="factor"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> ochiq rekord 2026-yil sentabrida 896 bitga yetdi (Claude yordamida, ~2 000 GPU'da 10 kun). RSA-2048 dan 1 152 bit qisqa, qiyinlik esa har bitda o'sib boradi. Rekord muallifining o'zi RSA-2048 ga ta'sir yo'qligini yozgan.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="rsa" class="mk-ch" data-shape="primes" data-level="2" aria-labelledby="h-rsa">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">04 · Kalit egasi</p>
+        <h2 id="h-rsa">RSA: qutiga solib, qulflab yuborish</h2>
+        <p>1977 yilda Rivest, Shamir va Adleman yangi g'oyani amalga oshirdi: <b>ikki xil kalit</b>. <b>Ochiq kalit</b> hammaga beriladi: u bilan har kim sizga xabar qulflab yuboradi. <b>Yopiq kalit</b> faqat sizda: qulfni faqat u ochadi.</p>
+        <div class="mk-analogy"><b>O'xshatish</b>Siz hammaga ochiq turgan qulflar tarqatasiz. Istalgan odam qutini sizning qulfingiz bilan yopib yuboradi. Kaliti faqat sizda.</div>
+        <p>Pastdagi kichik sonlar bilan butun RSA'ni qadamma-qadam ko'ring. Haqiqiy RSA-2048 da p va q har biri ~309 xonali.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="rsa"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> RSA'ning butun siri — n ni p va q ga ajratib bo'lmasligi. Kimdir n ni ajratsa, yopiq kalitni hisoblab oladi.</p>
+    </section>
+
+    <!-- 5 -->
+    <section id="imzo" class="mk-ch" data-shape="lock" data-level="3" aria-labelledby="h-imzo">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">05 · Imzo ustasi</p>
+        <h2 id="h-imzo">Raqamli imzo: teskari yo'nalishda</h2>
+        <p>Endi yopiq kalit bilan <b>imzolaymiz</b>, ochiq kalit bilan har kim <b>tekshiradi</b>. Imzo ikki narsani isbotlaydi: hujjatni aynan kalit egasi imzolagan va imzodan keyin bitta harf ham o'zgarmagan.</p>
+        <p>E-IMZO, soliq hisoboti, e-faktura, bank to'lovi, telefon yangilanishi, sayt sertifikati — hammasi shu g'oyaga tayanadi. Pastdagi demo 4-bobdagi kalitingizdan foydalanadi.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="sign"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> imzoni soxtalashtirish uchun hujumchi uni <i>hozir</i> buzishi kerak. Shuning uchun kvant xavfi imzolarga keyinroq, shifrlangan ma'lumotga esa bugundan ta'sir qiladi (9-bob).</p>
+    </section>
+
+    <!-- 6 -->
+    <section id="egri" class="mk-ch" data-shape="curve" data-level="4" aria-labelledby="h-egri">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">06 · Egri chiziqchi</p>
+        <h2 id="h-egri">Elliptik egri: kichikroq kalit, xuddi shunday kuch</h2>
+        <p>1985 yilda Koblitz va Miller boshqa bir tomonlama eshik taklif qildi: <b>y² = x³ + ax + b</b> ko'rinishidagi egri chiziq. Egri ustidagi ikki nuqtani maxsus qoida bilan "qo'shish" mumkin. Bir nuqtani k marta qo'shish oson, natijadan k ni topish esa juda qiyin.</p>
+        <p>Natija: 256 bitlik ECC kaliti 3 072 bitlik RSA kabi kuchli. Shuning uchun bugun sayt sertifikatlari, messenjerlar, bank kartalari, pasport chiplari va Bitcoin elliptik egrilardan foydalanadi. Mashhur egrilar: <b>P-256</b>, <b>P-384</b>, <b>Curve25519</b> (X25519, Ed25519), <b>secp256k1</b>.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="curve"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> dekabr 2026 dagi shubhalar aynan shu oilaga tegishli. Matbuot manbalariga ko'ra hujum klassik, kvant kompyuter kerak emas, lekin qaysi egri va qanchalik zaiflashgani e'lon qilinmagan.</p>
+    </section>
+
+    <!-- 7 -->
+    <section id="uzunlik" class="mk-ch" data-shape="curve" data-level="4" aria-labelledby="h-uzunlik">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">07 · Egri chiziqchi</p>
+        <h2 id="h-uzunlik">Kalit uzunligi va "xavfsizlik bitlari"</h2>
+        <p>Turli algoritmlarni solishtirish uchun <b>xavfsizlik bitlari</b> ishlatiladi: 128 bit degani eng yaxshi ma'lum hujum taxminan 2<sup>128</sup> amal talab qiladi. RSA kaliti uzun bo'lsa ham, uning xavfsizlik biti ancha past.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal">
+        <div class="mk-demo mk-bits">
+          <div class="mk-table-wrap">
+          <table class="mk-table">
+            <caption>Taxminiy ekvivalentlik (NIST SP 800-57)</caption>
+            <thead><tr><th scope="col">Xavfsizlik</th><th scope="col">Simmetrik</th><th scope="col">RSA</th><th scope="col">Elliptik egri</th><th scope="col">Holat</th></tr></thead>
+            <tbody>
+              <tr><td>80 bit</td><td>—</td><td>RSA-1024</td><td>160 bit</td><td><span class="mk-pill mk-s-broken">Ishlatmang</span></td></tr>
+              <tr><td>112 bit</td><td>—</td><td>RSA-2048</td><td>P-224</td><td><span class="mk-pill mk-s-legacy">Eskiryapti</span></td></tr>
+              <tr><td>128 bit</td><td>AES-128</td><td>RSA-3072</td><td>P-256, X25519</td><td><span class="mk-pill mk-s-risk">ECC shubhada</span></td></tr>
+              <tr><td>192 bit</td><td>AES-192</td><td>RSA-7680</td><td>P-384</td><td><span class="mk-pill mk-s-watch">Kuzatuvda</span></td></tr>
+              <tr><td>256 bit</td><td>AES-256</td><td>RSA-15360</td><td>P-521</td><td><span class="mk-pill mk-s-watch">Kuzatuvda</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3 class="mk-h3">Kalit va imzo hajmi, bayt</h3>
+          <div class="mk-sizes" role="list">
+            <div role="listitem"><span>Ed25519 imzo</span><i style="--w:1.9%"></i><b>64</b></div>
+            <div role="listitem"><span>ECDSA P-256 imzo</span><i style="--w:1.9%"></i><b>64</b></div>
+            <div role="listitem"><span>RSA-2048 imzo</span><i style="--w:7.7%"></i><b>256</b></div>
+            <div role="listitem"><span>RSA-3072 imzo</span><i style="--w:11.6%"></i><b>384</b></div>
+            <div role="listitem" class="mk-pq"><span>ML-KEM-768 ochiq kalit</span><i style="--w:35.8%"></i><b>1 184</b></div>
+            <div role="listitem" class="mk-pq"><span>ML-DSA-44 imzo</span><i style="--w:73.1%"></i><b>2 420</b></div>
+            <div role="listitem" class="mk-pq"><span>ML-DSA-65 imzo</span><i style="--w:100%"></i><b>3 309</b></div>
+          </div>
+          <p class="mk-note">Post-kvant algoritmlar kuchli, lekin "og'ir": ML-DSA imzosi Ed25519 dan ~38–50 marta katta. Internetning o'tishi shuning uchun bosqichma-bosqich ketmoqda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section id="kvant" class="mk-ch" data-shape="bloch" data-level="5" aria-labelledby="h-kvant">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">08 · Kvant kuzatuvchi</p>
+        <h2 id="h-kvant">Kvant kompyuter nimani buzadi, nimani buzmaydi</h2>
+        <p>Oddiy bit 0 yoki 1. <b>Qubit</b> hisoblash davomida 0 va 1 ning "aralashmasi"da turadi va ko'p qubit birgalikda ulkan holatlar fazosida ishlaydi. Bu hamma masalani tezlashtirmaydi, faqat maxsus tuzilishga ega masalalarni.</p>
+        <p>1994 yilda Piter Shor aynan shunday algoritm topdi: u <b>faktorlash</b> va <b>diskret logarifm</b>ni tez yechadi. Ya'ni RSA, Diffie–Hellman va barcha elliptik egrilar bir vaqtda xavf ostida. AES va SHA-2 ga esa faqat Grover algoritmi ta'sir qiladi: u kuchni yarmiga tushiradi, shuning uchun AES-256 xavfsiz.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="race"></div>
+      <div class="mk-facts mk-reveal">
+        <div><b>&lt; 1 mln</b><span>shovqinli qubit RSA-2048 ni bir haftadan kamroqda ajratadi (Gidney, Google, 2025)</span></div>
+        <div><b>20 ming – 500 ming</b><span>fizik qubit 256 bitlik egri uchun (IonQ 2026, Google baholari): egrilar RSA'dan oldin yiqiladi</span></div>
+        <div><b>21</b><span>Shor algoritmi bilan halol ajratilgan eng katta son (2012). Kerakli mashina hali yo'q</span></div>
+        <div><b>28–49%</b><span>ekspertlar bahosi: 10 yil ichida kriptografiyani buzadigan kvant kompyuter paydo bo'lish ehtimoli (Global Risk Institute)</span></div>
+      </div>
+      <p class="mk-remember mk-reveal"><b>Muhim farq:</b> dekabr 2026 dagi ECC shubhalari <i>kvant emas</i>, oddiy (klassik) matematik hujum haqida. Kvant tahdidi esa alohida, uzoqroq, lekin aniq kelayotgan xavf.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="yigim" class="mk-ch" data-shape="bloch" data-level="5" aria-labelledby="h-yigim">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">09 · Kvant kuzatuvchi</p>
+        <h2 id="h-yigim">"Hozir yig', keyin och"</h2>
+        <p>Kvant kompyuter yo'q bo'lsa, nega bugun shoshilish kerak? Chunki hujumchi bugun shifrlangan trafikni <b>yozib olib saqlab qo'yishi</b> mumkin. Kvant kompyuter paydo bo'lgan kuni (<b>Q-Day</b>) u yillar oldingi ma'lumotni ochadi. Ma'lumotingiz o'shanda ham sir bo'lishi kerakmi?</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="harvest"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> shuning uchun birinchi navbatda <b>kalit almashinuvi</b> post-kvantga o'tkaziladi (brauzerlar buni allaqachon qilgan), imzolar esa keyinroq. O'zbekiston saytlarining holatini <a href="../#sektorlar">Kvant Radar o'lchovida</a> ko'ring.</p>
+    </section>
+
+    <!-- 10 -->
+    <section id="panjara" class="mk-ch" data-shape="lattice" data-level="6" aria-labelledby="h-panjara">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">10 · Panjara quruvchi</p>
+        <h2 id="h-panjara">Post-kvant kriptografiya: shovqinli panjara</h2>
+        <p>Yangi qulf kvant kompyuterga ham bardosh berishi kerak. NIST 2024 yilda birinchi standartlarni chiqardi: <b>ML-KEM</b> (kalit almashinuvi, FIPS 203), <b>ML-DSA</b> (imzo, FIPS 204) va <b>SLH-DSA</b> (xeshga asoslangan imzo, FIPS 205). Birinchi ikkalasi <b>panjara</b> (lattice) muammosiga tayanadi.</p>
+        <p>Panjara — fazodagi muntazam nuqtalar to'ri. Nuqtaga ozgina shovqin qo'shilsa, eng yaqin to'r nuqtasini topish kerak. Ikki o'lchamda bu o'yin. Yuzlab o'lchamda esa na oddiy, na kvant kompyuter buni tez yecha oladi.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" data-demo="lattice"></div>
+      <div class="mk-ch-demo mk-reveal" data-demo="kem"></div>
+      <p class="mk-remember mk-reveal"><b>Esda tuting:</b> brauzerlar ML-KEM ni yolg'iz emas, X25519 bilan <b>gibrid</b> holda ishlatadi (X25519MLKEM768). Ikkalasidan biri kelajakda zaif chiqsa ham, ulanish himoyalangan qoladi. Cloudflare ma'lumotiga ko'ra brauzer trafigining ~70% i allaqachon shunday himoyalangan.</p>
+    </section>
+
+    <!-- 11 TRACKER -->
+    <section id="holat" class="mk-ch mk-wide" data-shape="globe" data-level="7" aria-labelledby="h-holat">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">11 · Hozirgi holat</p>
+        <h2 id="h-holat">Hozir nima bo'lyapti: manbali kuzatuv</h2>
+        <p>Har bir da'vo manba darajasi bilan belgilangan. <span class="mk-pill mk-l-off">Rasmiy manba</span> — tashkilotning o'z sahifasi. <span class="mk-pill mk-l-press">Matbuot</span> — nufuzli nashr, ko'pincha anonim manbalar bilan. <span class="mk-pill mk-l-rumor">Tasdiqlanmagan</span> — ehtiyot bo'ling.</p>
+        <p class="mk-updated">Oxirgi tekshiruv: <b id="mk-updated">—</b></p>
+      </div>
+
+      <h3 class="mk-h3">Algoritmlar taxtasi</h3>
+      <div class="mk-filters" role="group" aria-label="Oila bo'yicha filtr">
+        <button type="button" data-filter="all" aria-pressed="true">Hammasi</button>
+        <button type="button" data-filter="rsa" aria-pressed="false">RSA</button>
+        <button type="button" data-filter="ecc" aria-pressed="false">Elliptik egri</button>
+        <button type="button" data-filter="pqc" aria-pressed="false">Post-kvant</button>
+        <button type="button" data-filter="sym" aria-pressed="false">Simmetrik va xesh</button>
+      </div>
+      <div id="mk-board" class="mk-board"></div>
+
+      <div class="mk-two">
+        <div>
+          <h3 class="mk-h3">Voqealar lentasi</h3>
+          <ol id="mk-timeline" class="mk-timeline"></ol>
+        </div>
+        <div>
+          <h3 class="mk-h3">Muddatlar</h3>
+          <ol id="mk-deadlines" class="mk-deadlines"></ol>
+          <div class="mk-corrections">
+            <h3 class="mk-h3">Tarqalgan xabarlardagi xatolar</h3>
+            <ul>
+              <li>Hukumat bayonotidagi ibora: tahdid "<b>darhol va keng ko'lamli emas</b>". Mozilla va Valsorda buni "darhol bo'lishi mumkin, lekin tor doirada" deb o'qiydi.</li>
+              <li>Rob Joyce faqat "RSA buzilmagan" demagan, xuddi shu postda "<b>elliptik egri hali mustahkam</b>" ham degan.</li>
+              <li>Kompaniyalar bayonotida 8 emas, <b>9 imzo</b> bor (Meta ham), va u hukumat bayonotidan alohida hujjat.</li>
+              <li>Chrome va Edge qoidasi faqat <b>sertifikat markazlari</b> kalitlariga tegishli, saytning o'z kalitiga emas. Mozilla sana bermagan.</li>
+              <li>GitHub'ning ssh-rsa'ni o'chirishi sentabrda rejalashtirilgan SHA-1 tozalash, dekabr voqealariga <b>bog'liq emas</b>.</li>
+              <li>RSA-260 rekordchisi — Eric Lu (Cognition kompaniyasi), RSA-896 — Stephen Weis (Anthropic).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section id="qollanish" class="mk-ch mk-wide" data-shape="globe" data-level="7" aria-labelledby="h-qol">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">12 · Qayerda xavf</p>
+        <h2 id="h-qol">Xavf algoritmdan ko'ra qanday ishlatilishiga bog'liq</h2>
+      </div>
+      <div class="mk-usage">
+        <article class="mk-use mk-reveal mk-s-risk"><h3>Shifrlash va kalit uzatish RSA bilan</h3><p class="mk-use-where">TLS 1.2 dagi statik RSA, S/MIME, PGP, JWE.</p><p><b>Eng zaif joy.</b> Oldinga maxfiylik (forward secrecy) yo'q: bugun yozib olingan trafik kelajakda ochiladi. Bundan tashqari Bleichenbacher (1998), ROBOT (2017), Marvin (2023) kabi to'ldirish hujumlari bor: matematika butun, lekin dasturlar sinadi. TLS 1.3 da RSA kalit almashinuvi butunlay olib tashlangan.</p></article>
+        <article class="mk-use mk-reveal mk-s-watch"><h3>Kalit almashinuvi egri chiziqda</h3><p class="mk-use-where">X25519 yoki P-256 bilan ECDHE (TLS 1.3, messenjerlar).</p><p>Dekabr shubhalari aynan shu yerga tegishli. Yechim: gibrid <b>X25519MLKEM768</b>. Chrome 131+, Firefox 132+, iOS 26, OpenSSH 10 da u allaqachon standart.</p></article>
+        <article class="mk-use mk-reveal mk-s-legacy"><h3>RSA bilan imzo</h3><p class="mk-use-where">Sertifikatlar, kod imzolash, JWT RS256 (RSA-PSS, PKCS#1 v1.5).</p><p>Matematik buzilmagan. Kvant xavfi faqat katta kvant kompyuter paydo bo'lganda. Lekin yangilab bo'lmaydigan proshivka va apparat ildizlarini ML-DSA yoki LMS/XMSS ga oldindan o'tkazish kerak (NSA).</p></article>
+        <article class="mk-use mk-reveal mk-s-broken"><h3>Imzo ichidagi xesh</h3><p class="mk-use-where">SHA-1 bilan RSA imzo (ssh-rsa).</p><p>SHA-1 2017 dan beri amalda sindirilgan. GitHub 2027-01-13 da ssh-rsa ni o'chiradi. SHA-256 va undan yuqorisi yaxshi.</p></article>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section id="uzb" class="mk-ch mk-wide" data-shape="globe" data-level="7" aria-labelledby="h-uzb">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">13 · O'zbekiston va siz</p>
+        <h2 id="h-uzb">Bu bizga qanday tegishli</h2>
+      </div>
+      <div class="mk-uz-facts">
+        <div class="mk-reveal"><b>E-IMZO</b><span>RSA ham, GOST ham emas: milliy <b>O'z DSt 1092:2009</b> algoritmi (diskret logarifmga asoslangan), imzo xeshi O'z DSt 1106. Elliptik egri imzosi uchun alohida O'z DSt 2826:2014 bor. Dekabr yangiliklari ularni tilga olmagan, lekin katta kvant kompyuter ularni ham buzadi.</span></div>
+        <div class="mk-reveal"><b>Post-kvant reja bor</b><span>Prezident qarori PQ-293 (15.08.2024): 2024–2028 yillarda post-kvant shifrlash, imzo va kalit protokolini tanlov orqali yaratish. Natijalari hali e'lon qilinmagan. <a href="https://lex.uz/uz/docs/-7067656" target="_blank" rel="noopener">lex.uz</a></span></div>
+        <div class="mk-reveal"><b>Banklar</b><span>Markaziy bank nizomi (3759-son, 2026): masofaviy xizmatlarda TLS 1.3+ va AES-256-GCM, eskirgan algoritm aniqlansa almashtirish majburiy. <a href="https://brb.uz/assets/mbq-3759.pdf" target="_blank" rel="noopener">nizom</a></span></div>
+        <div class="mk-reveal"><b>3 / 11</b><span>9 dekabr kuni 11 ta mashhur davlat, bank va to'lov saytini tekshirdik: 3 tasida post-kvant kalit almashinuvi bor, 5 tasida faqat X25519, 3 tasi hali TLS 1.2 da. Sayt nomlarini ataylab keltirmaymiz. Kengroq o'lchov: <a href="../#sektorlar">Kvant Radar</a>.</span></div>
+        <div class="mk-reveal"><b>Messenjerlar</b><span>Signal (PQXDH, 2025 dan SPQR) va iMessage (PQ3) post-kvant. Telegram MTProto RSA-2048 va DH-2048 da, post-kvant rejasi e'lon qilinmagan.</span></div>
+        <div class="mk-reveal"><b>Kripto-hamyonlar</b><span>Bitcoin secp256k1 egrisini ishlatadi. Dekabr manbalarida u nomlanmagan. Bitcoin'ning post-kvant taklifi (BIP-360) hali qoralama.</span></div>
+      </div>
+
+      <h3 class="mk-h3 mk-reveal">Nima qilish kerak: rolingizni tanlang</h3>
+      <div class="mk-roles">
+        <article class="mk-role mk-reveal"><header><h4>Oddiy foydalanuvchi</h4><span class="mk-check-n">0/5</span></header>
+          <div class="mk-check">
+            <label><input type="checkbox" id="u1"> Brauzerni yangiladim (Chrome 131+, Firefox 132+, Safari / iOS 26)</label>
+            <label><input type="checkbox" id="u2"> Telefon operatsion tizimini yangiladim</label>
+            <label><input type="checkbox" id="u3"> Bank, to'lov va E-IMZO ilovalarini yangiladim</label>
+            <label><input type="checkbox" id="u4"> Juda maxfiy yozishma uchun post-kvant messenjer (masalan, Signal) ishlataman</label>
+            <label><input type="checkbox" id="u5"> "Hamma shifr buzildi" kabi xabarlarni manbasiz tarqatmayman</label>
+          </div></article>
+        <article class="mk-role mk-reveal"><header><h4>Dasturchi va admin</h4><span class="mk-check-n">0/6</span></header>
+          <div class="mk-check">
+            <label><input type="checkbox" id="d1"> Serverda TLS 1.3 va X25519MLKEM768 yoqildi (OpenSSL 3.5+)</label>
+            <label><input type="checkbox" id="d2"> TLS 1.0/1.1 va statik RSA kalit almashinuvi o'chirildi</label>
+            <label><input type="checkbox" id="d3"> Yangi sertifikatlar: ECDSA P-384 yoki RSA-3072 (P-256 CA zanjirini tekshirdim)</label>
+            <label><input type="checkbox" id="d4"> SSH: ssh-rsa (SHA-1) o'chirildi, mlkem768x25519 yoqildi</label>
+            <label><input type="checkbox" id="d5"> Kodda RSA, ECDSA, Ed25519 qayerda ishlatilishi ro'yxati (CBOM) tuzildi</label>
+            <label><input type="checkbox" id="d6"> Kriptografiya bitta joyda: algoritmni almashtirish oson (crypto-agility)</label>
+          </div></article>
+        <article class="mk-role mk-reveal"><header><h4>Tashkilot rahbari</h4><span class="mk-check-n">0/5</span></header>
+          <div class="mk-check">
+            <label><input type="checkbox" id="o1"> Uzoq yashaydigan maxfiy ma'lumotlar ro'yxati va ularning "umri" aniqlandi</label>
+            <label><input type="checkbox" id="o2"> Kriptografik inventarizatsiya (qaysi tizimda qaysi algoritm) boshlandi</label>
+            <label><input type="checkbox" id="o3"> Yetkazib beruvchilardan post-kvant yo'l xaritasi so'raldi</label>
+            <label><input type="checkbox" id="o4"> Proshivka va apparat ildizlari (HSM, kartalar) uchun o'tish rejasi bor</label>
+            <label><input type="checkbox" id="o5"> Milliy standart (PQ-293) natijalarini kuzatish mas'uli tayinlandi</label>
+          </div></article>
+      </div>
+      <p class="mk-note">Belgilar faqat sizning brauzeringizda saqlanadi. Server retseptlari: <a href="../#retsept">Kvant Radar</a>.</p>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="imtihon" class="mk-ch" data-shape="lock" data-level="7" aria-labelledby="h-imt">
+      <div class="mk-ch-copy mk-reveal">
+        <p class="mk-num">Yakuniy · Qahramon</p>
+        <h2 id="h-imt">Qahramon imtihoni</h2>
+        <p>8 ta savol. 80% va undan yuqori natija — siz yangiliklarni o'zingiz baholay olasiz.</p>
+      </div>
+      <div class="mk-ch-demo mk-reveal" id="mk-quiz"></div>
+    </section>
+
+    <!-- GLOSSARY + SOURCES -->
+    <section id="lugat" class="mk-ch mk-wide mk-plain" aria-labelledby="h-lug">
+      <div class="mk-two">
+        <div>
+          <h2 id="h-lug">Lug'at</h2>
+          <label class="mk-field mk-search">Atamani qidirish<input type="search" id="mk-gq" placeholder="masalan: imzo, qubit, TLS" autocomplete="off"></label>
+          <p class="mk-note" id="mk-gn">24 ta atama</p>
+          <dl id="mk-gloss" class="mk-gloss">
+            <div><dt>Shifrlash</dt><dd>Ma'lumotni kalitsiz o'qib bo'lmaydigan ko'rinishga keltirish.</dd></div>
+            <div><dt>Simmetrik shifr</dt><dd>Shifrlash va ochish uchun bitta kalit (AES).</dd></div>
+            <div><dt>Ochiq kalitli kriptografiya</dt><dd>Ochiq va yopiq kalit jufti: RSA, ECC, ML-KEM, ML-DSA.</dd></div>
+            <div><dt>Ochiq kalit</dt><dd>Hammaga beriladigan kalit: shifrlash yoki imzoni tekshirish uchun.</dd></div>
+            <div><dt>Yopiq kalit</dt><dd>Faqat egasida saqlanadigan kalit: ochish yoki imzolash uchun.</dd></div>
+            <div><dt>Tub son</dt><dd>Faqat 1 ga va o'ziga bo'linadigan son.</dd></div>
+            <div><dt>Faktorlash</dt><dd>Sonni tub ko'paytuvchilarga ajratish. RSA xavfsizligi shunga tayanadi.</dd></div>
+            <div><dt>Diskret logarifm</dt><dd>g ning qaysi darajasi berilgan sonni berishini topish. DH, ECC va O'z DSt 1092 shunga tayanadi.</dd></div>
+            <div><dt>RSA</dt><dd>1977 yildagi ochiq kalitli algoritm; xavfsizligi faktorlash qiyinligiga tayanadi.</dd></div>
+            <div><dt>Elliptik egri (ECC)</dt><dd>y² = x³ + ax + b egri ustidagi nuqtalar arifmetikasiga asoslangan kriptografiya.</dd></div>
+            <div><dt>P-256, P-384</dt><dd>NIST standart egrilari. P-256 eng keng tarqalgan.</dd></div>
+            <div><dt>X25519 / Ed25519</dt><dd>Curve25519 egrisidagi kalit almashinuvi va imzo.</dd></div>
+            <div><dt>secp256k1</dt><dd>Bitcoin va Ethereum hisoblarida ishlatiladigan egri.</dd></div>
+            <div><dt>Raqamli imzo</dt><dd>Hujjat muallifini va o'zgarmaganini isbotlovchi matematik belgi.</dd></div>
+            <div><dt>Xesh</dt><dd>Istalgan matndan qisqa "barmoq izi" (SHA-256). Bir harf o'zgarsa, izi butunlay o'zgaradi.</dd></div>
+            <div><dt>TLS</dt><dd>HTTPS ichidagi himoya protokoli. Joriy versiya 1.3.</dd></div>
+            <div><dt>Sertifikat markazi (CA)</dt><dd>Sayt kaliti egasini tasdiqlab imzo qo'yuvchi tashkilot.</dd></div>
+            <div><dt>Oldinga maxfiylik</dt><dd>Forward secrecy: bugungi kalit o'g'irlansa ham eski yozishmalar ochilmaydi.</dd></div>
+            <div><dt>Qubit</dt><dd>Kvant kompyuterning asosiy birligi; 0 va 1 ning superpozitsiyasida bo'la oladi.</dd></div>
+            <div><dt>Shor algoritmi</dt><dd>Katta kvant kompyuterda RSA va ECC ni buzadigan algoritm (1994).</dd></div>
+            <div><dt>Grover algoritmi</dt><dd>Qidiruvni kvadrat ildiz marta tezlatadi; AES-256 ga xavf emas.</dd></div>
+            <div><dt>Q-Day</dt><dd>Kvant kompyuter amaldagi ochiq kalitli kriptografiyani buza oladigan kun.</dd></div>
+            <div><dt>ML-KEM / ML-DSA</dt><dd>NIST post-kvant standartlari (FIPS 203 / 204): panjaraga asoslangan kalit almashinuvi va imzo.</dd></div>
+            <div><dt>Gibrid (X25519MLKEM768)</dt><dd>Klassik va post-kvant algoritmni birga ishlatish: biri buzilsa ham ikkinchisi himoya qiladi.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2>Asosiy manbalar</h2>
+          <ul class="mk-sources">
+            <li><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">ONCD, NSA, CISA qo'shma bayonoti (2-dek)</a></li>
+            <li><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Anthropic va OpenAI qo'shma bayonoti (5-dek)</a></li>
+            <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">Google Chrome: P-256 CA (3-dek)</a></li>
+            <li><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener">Mozilla: post-kvant o'tish (3-dek)</a></li>
+            <li><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">NIST bayonoti (3-dek)</a></li>
+            <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">NIST IR 8547 (yakuniy, 27-okt)</a></li>
+            <li><a href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener">Filippo Valsorda: NSA advisory tahlili</a></li>
+            <li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener">Ethereum Foundation: BN254</a></li>
+            <li><a href="https://saweis.net/posts/rsa-896.html" target="_blank" rel="noopener">RSA-896 rekordi</a></li>
+            <li><a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">Gidney 2025: RSA-2048 uchun kvant resurslari</a></li>
+            <li><a href="https://blog.cloudflare.com/post-quantum-visibility/" target="_blank" rel="noopener">Cloudflare: post-kvant trafik ulushi</a></li>
+            <li><a href="https://lex.uz/uz/docs/-7067656" target="_blank" rel="noopener">PQ-293 qarori (O'zbekiston)</a></li>
+          </ul>
+          <p class="mk-note">Holat ma'lumoti ochiq: <a href="../data/holat.json">holat.json</a>. Barcha demolar brauzeringizda ishlaydi, hech narsa serverga yuborilmaydi.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mk-foot">
+    <p><a href="../">Kvant Radar UZ</a> · Kripto maktab · <a href="https://github.com/dtwinuz/kvant-radar" target="_blank" rel="noopener">ochiq kod</a> · Bu sahifa ta'limiy; xavfsizlik qarorlari uchun asl manbalarga qarang.</p>
+  </footer>
+
+  <script type="module" src="/src/maktab/main.js"></script>
+</body>
+</html>
