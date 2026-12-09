@@ -1,0 +1,150 @@
+{
+  "updated": "2026-12-09",
+  "algorithms": [
+    {
+      "id": "rsa2048", "family": "rsa", "name": "RSA-2048", "status": "legacy",
+      "use": "Ko'p sayt sertifikatlari, eski tizimlar, kod imzolash",
+      "classical": "Buzilmagan. Ommaviy rekord: 896 bit (2026-09)",
+      "quantum": "Shor: < 1 mln qubit, < 1 hafta (Gidney, 2025). Bunday mashina hali yo'q",
+      "note": "AQSh NSA uni faqat eski tizimlar bilan moslik uchun qoldiradi. NIST: 2030 dan keyin eskirgan, 2035 dan keyin taqiq.",
+      "sources": [{"label": "RSA-896 rekordi", "url": "https://saweis.net/posts/rsa-896.html"}, {"label": "Gidney 2025", "url": "https://arxiv.org/abs/2505.15917"}, {"label": "NIST IR 8547", "url": "https://csrc.nist.gov/pubs/ir/8547/final"}]
+    },
+    {
+      "id": "rsa3072", "family": "rsa", "name": "RSA-3072 / 4096", "status": "watch",
+      "use": "Yangi ildiz sertifikatlar, Let's Encrypt yangi RSA standarti, GitHub SSH kalitlari",
+      "classical": "Mustahkam",
+      "quantum": "Har qanday uzunlikdagi RSA Shor algoritmiga zaif",
+      "note": "Vaqtinchalik klassik tanlov (NSA: \"RSA 3K yoki P-384\"). Uzoq muddatli yechim emas: NIST 2030 dan keyin barcha RSA'ni eskirgan deb hisoblaydi.",
+      "sources": [{"label": "Let's Encrypt, 3-dek", "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms"}, {"label": "GitHub SSH", "url": "https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/"}]
+    },
+    {
+      "id": "rsa1024", "family": "rsa", "name": "RSA-1024", "status": "broken",
+      "use": "Juda eski qurilma va tizimlar",
+      "classical": "Ommaviy ajratilmagan, lekin katta byudjetli davlat uchun yetib boriladigan deb hisoblanadi",
+      "quantum": "Zaif",
+      "note": "NIST uni 2013 yildayoq taqiqlagan. Qayerda qolgan bo'lsa, dekabr yangiliklaridan qat'i nazar almashtirish kerak.",
+      "sources": [{"label": "Faktorlash rekordlari", "url": "https://en.wikipedia.org/wiki/Integer_factorization_records"}]
+    },
+    {
+      "id": "p256", "family": "ecc", "name": "ECDSA / ECDH P-256", "status": "risk",
+      "use": "Saytlar sertifikati va TLS kalit almashinuvining katta qismi, bank kartalari, pasport chiplari",
+      "classical": "Rasman buzilgan deb e'lon qilinmagan. NSA ruxsat ro'yxatidan chiqarib qo'ydi, ba'zi ekspertlar zaiflashgan deb hisoblaydi",
+      "quantum": "Zaif, RSA'dan ham oldin yiqiladi (taxminan 20 ming – 500 ming fizik qubit baholari)",
+      "note": "Chrome va Edge 2027-03-15 dan P-256 kalitli SERTIFIKAT MARKAZLARIGA ishonmaydi (saytning o'z kaliti emas). Google \"P-256 buzildi\" demagan. Rob Joyce: \"Elliptic curve crypt is still solid\".",
+      "sources": [{"label": "Google, 3-dek", "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"}, {"label": "Microsoft, 4-dek", "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"}, {"label": "Valsorda tahlili", "url": "https://words.filippo.io/nsa-advisory/"}]
+    },
+    {
+      "id": "x25519", "family": "ecc", "name": "X25519 / Ed25519", "status": "risk",
+      "use": "TLS 1.3, Signal, WhatsApp, SSH kalitlari, ko'p zamonaviy ilovalar",
+      "classical": "Rasman nomlanmagan. NSA EdDSA'ni almashtirish ro'yxatiga kiritdi; Valsorda \"ehtimol zaiflashgan\" deydi",
+      "quantum": "Zaif",
+      "note": "Brauzerlarda X25519 allaqachon ML-KEM-768 bilan gibrid (X25519MLKEM768): ikkalasidan biri buzilsa ham himoya qoladi.",
+      "sources": [{"label": "NSA advisory sharhi", "url": "https://postquantum.com/security-pqc/nsa-post-quantum-advisory/"}, {"label": "Valsorda", "url": "https://words.filippo.io/nsa-advisory/"}]
+    },
+    {
+      "id": "p384", "family": "ecc", "name": "P-384 / P-521", "status": "watch",
+      "use": "Davlat tizimlari, yangi sertifikat markazlari, Let's Encrypt yangi ECDSA standarti",
+      "classical": "NSA hamon ruxsat beradi",
+      "quantum": "Zaif",
+      "note": "Vaqtinchalik klassik tanlov. Mozilla P-384 ni X25519 va P-256 dan oldinga qo'ydi.",
+      "sources": [{"label": "Mozilla, 3-dek", "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"}]
+    },
+    {
+      "id": "secp256k1", "family": "ecc", "name": "secp256k1 (Bitcoin)", "status": "watch",
+      "use": "Bitcoin, Ethereum hisoblari va ko'p kripto-hamyonlar",
+      "classical": "Hech bir rasmiy manba tilga olmagan: tasdiq ham, rad ham yo'q",
+      "quantum": "Zaif",
+      "note": "Bitcoin dasturchilari: \"aniq hujumdan xabarimiz yo'q, lekin harakat vaqti keldi\". Bitcoin'ning post-kvant taklifi BIP-360 hali qoralama.",
+      "sources": [{"label": "Gizmodo sharhi", "url": "https://gizmodo.com/here-are-the-best-guesses-about-the-undisclosed-encryption-flaws-found-by-anthropic-and-openai-2000849470"}]
+    },
+    {
+      "id": "bn254", "family": "ecc", "name": "BN254 (pairing egri)", "status": "broken",
+      "use": "Ethereum'dagi ba'zi nol bilimli isbot tizimlari (zk-SNARK)",
+      "classical": "Ethereum Foundation: endi xavfsiz emas, oddiy (kvantsiz) hujumchiga qarshi ham",
+      "quantum": "Zaif",
+      "note": "Dekabr voqealarida rasman \"xavfsiz emas\" deb e'lon qilingan yagona egri. Ethereum asosiy tarmog'i xavf ostida emas.",
+      "sources": [{"label": "Ethereum Foundation, 6-dek", "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"}]
+    },
+    {
+      "id": "ozdst1092", "family": "ecc", "name": "O'z DSt 1092 / 2826 (E-IMZO)", "status": "watch",
+      "use": "O'zbekistonda elektron raqamli imzo: E-IMZO, soliq hisobotlari, e-faktura, davlat xizmatlari",
+      "classical": "Dekabr yangiliklarida tilga olinmagan",
+      "quantum": "Diskret logarifmga tayanadi: katta kvant kompyuter uchun RSA va ECC kabi zaif",
+      "note": "O'zbekistonda post-kvant shifrlash, imzo va kalit protokolini 2024–2028 yillarda yaratish rejasi bor (PQ-293 qarori). Standart hali e'lon qilinmagan.",
+      "sources": [{"label": "PQ-293 qarori", "url": "https://lex.uz/uz/docs/-7067656"}]
+    },
+    {
+      "id": "mlkem", "family": "pqc", "name": "ML-KEM (FIPS 203)", "status": "ok",
+      "use": "Post-kvant kalit almashinuvi: Chrome, Firefox, Safari, Cloudflare, OpenSSH 10",
+      "classical": "Ma'lum amaliy hujum yo'q",
+      "quantum": "Chidamli deb hisoblanadi",
+      "note": "Anthropic va OpenAI: topilmalar NIST post-kvant standartlariga ta'sir qilmaydi. NIST ham ishonchini bildirdi.",
+      "sources": [{"label": "NIST bayonoti, 3-dek", "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"}, {"label": "Anthropic + OpenAI", "url": "https://www.anthropic.com/news/joint-statement-cryptography"}]
+    },
+    {
+      "id": "mldsa", "family": "pqc", "name": "ML-DSA (FIPS 204) / SLH-DSA (FIPS 205)", "status": "ok",
+      "use": "Post-kvant raqamli imzo: sertifikatlar, kod imzolash, proshivka",
+      "classical": "Ma'lum amaliy hujum yo'q",
+      "quantum": "Chidamli deb hisoblanadi",
+      "note": "Imzo kattaroq: ML-DSA-65 imzosi 3 309 bayt (Ed25519 da 64 bayt). Shuning uchun brauzerlar Merkle Tree sertifikatlarini tayyorlamoqda.",
+      "sources": [{"label": "NIST PQC", "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"}]
+    },
+    {
+      "id": "aes", "family": "sym", "name": "AES-256 / AES-128", "status": "ok",
+      "use": "Har qanday shifrlangan trafik va fayl: kalit kelishilgandan keyin aynan AES ishlaydi",
+      "classical": "Mustahkam",
+      "quantum": "Grover faqat ildiz oladi: AES-256 ≈ 128 bit kuch, xavfsiz",
+      "note": "Almashtirish kerak emas. NSA yakuniy maqsadi: AES-256.",
+      "sources": []
+    },
+    {
+      "id": "sha2", "family": "sym", "name": "SHA-256 / SHA-384", "status": "ok",
+      "use": "Imzo ichidagi xesh, parol saqlash, blokcheyn",
+      "classical": "Mustahkam",
+      "quantum": "Kvant ta'siri kichik",
+      "note": "Imzolarda SHA-256 va undan yuqorisi yaxshi.",
+      "sources": []
+    },
+    {
+      "id": "sha1", "family": "sym", "name": "SHA-1 (ssh-rsa va eski imzolar)", "status": "broken",
+      "use": "Eski SSH imzo turi ssh-rsa, eski sertifikatlar",
+      "classical": "To'qnashuv 2017 yilda amalda topilgan (SHAttered)",
+      "quantum": "—",
+      "note": "GitHub ssh-rsa imzo turini 2027-01-13 da o'chiradi (bu sentabrda rejalashtirilgan, dekabr voqealari bilan bog'liq emas). RSA kalitlari rsa-sha2-256/512 bilan ishlayveradi.",
+      "sources": [{"label": "GitHub", "url": "https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/"}]
+    }
+  ],
+  "events": [
+    {"date": "2026-12-09", "actor": "GitHub", "level": "rasmiy", "title": "ssh-rsa (SHA-1) uchun ikkinchi sinov o'chirilishi", "detail": "Rejalashtirilgan tozalash: 2027-01-13 da butunlay o'chadi. Dekabr voqealariga bog'liq emas.", "url": "https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/", "source": "GitHub changelog"},
+    {"date": "2026-12-07", "actor": "The New York Times", "level": "matbuot", "title": "Anonim manbalar: gap elliptik egrilar (ECC) haqida", "detail": "Anthropic zaiflikni oktyabrda topgan, OpenAI noyabrda asosan takrorlagan; hujum klassik, kvant kompyuter kerak emas. Bir manba: faqat ECC ning \"kuchsizroq varianti\" ta'sirlangan. NYT og'irlikni aniqlay olmagan.", "url": "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report", "source": "Decrypt orqali"},
+    {"date": "2026-12-06", "actor": "Ethereum Foundation", "level": "rasmiy", "title": "BN254 egri chizig'i endi xavfsiz emas", "detail": "\"BN254 should now be treated as insecure, including against classical, non-quantum attackers.\" Ethereum asosiy tarmog'i xavf ostida emas.", "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning", "source": "blog.ethereum.org"},
+    {"date": "2026-12-06", "actor": "Reuters", "level": "matbuot", "title": "NSA AI-kriptografiya tadqiqotlariga cheklov ko'rib chiqmoqda", "detail": "Laboratoriyalar NSA so'rovi bilan bu yo'nalishdagi ishni to'xtatib turibdi.", "url": "https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html", "source": "CNBC / Reuters"},
+    {"date": "2026-12-05", "actor": "Anthropic + OpenAI", "level": "rasmiy", "title": "Qo'shma bayonot: internetni himoyalovchi kriptografiyaning bir qismida zaiflik", "detail": "Zaiflik matematikada va doim bo'lgan. NIST post-kvant standartlariga ta'sir yo'q, jamiyat uchun darhol xavf emas. Usullar e'lon qilinmaydi. O'z tizimlarini 2027 yil birinchi yarmigacha ko'chiradi.", "url": "https://www.anthropic.com/news/joint-statement-cryptography", "source": "anthropic.com"},
+    {"date": "2026-12-04", "actor": "Microsoft", "level": "rasmiy", "title": "P-256 ildiz sertifikatlariga ishonch olib tashlanadi", "detail": "Windows: 2027-02-23, Edge va WebView2: 2027-03-15.", "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md", "source": "Microsoft Trusted Root Program"},
+    {"date": "2026-12-04", "actor": "Rob Joyce, NSA kiberxavfsizlik sobiq rahbari", "level": "matbuot", "title": "\"There is no break of RSA. Elliptic curve crypt is still solid.\"", "detail": "\"Bu strategik chaqiriq, taktik favqulodda holat emas.\" Zamonaviy kalit uzunligini ishlating, eskirganlaridan voz keching.", "url": "https://crypto.news/was-bitcoins-sell-off-justified-former-nsa-official-plays-down-encryption-fears/", "source": "crypto.news iqtibosi (LinkedIn)"},
+    {"date": "2026-12-03", "actor": "Google Chrome", "level": "rasmiy", "title": "2027-03-15 dan P-256 kalitli sertifikat markazlariga ishonch yo'q", "detail": "Faqat CA (ildiz va oraliq) kalitlari, saytning o'z kaliti emas. Sabab: post-kvantga o'tish shoshilinchligi. \"P-256 buzildi\" deyilmagan.", "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "source": "blog.google"},
+    {"date": "2026-12-03", "actor": "Mozilla", "level": "rasmiy", "title": "\"Klassik kriptotahlilda katta siljish\"", "detail": "Keng tarqalgan ochiq kalitli tizimga hujum endi kuchli davlat uchun yetib boriladigan bo'lishi mumkin. P-256 dan voz kechish choralarini baholamoqda, sana yo'q.", "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/", "source": "blog.mozilla.org"},
+    {"date": "2026-12-03", "actor": "NIST", "level": "rasmiy", "title": "Post-kvant standartlariga ishonch saqlanadi", "detail": "Klassik algoritmlar uchun yangi eskirish jadvali chiqarilishi aytildi.", "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security", "source": "nist.gov"},
+    {"date": "2026-12-03", "actor": "Let's Encrypt · Cloudflare", "level": "rasmiy", "title": "Kuchliroq standartlar va tezlashtirilgan reja", "detail": "Let's Encrypt: ECDSA 384 bit, RSA 3072 bit; Merkle Tree sertifikatlar 2027 fevral. Cloudflare to'liq post-kvant maqsadini 2029 dan 2027 ga ko'chirdi.", "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms", "source": "letsencrypt.org"},
+    {"date": "2026-12-03", "actor": "Financial Times", "level": "matbuot", "title": "Ikki manba: topilmalar RSA-2048 ni buzmaydi", "detail": "Britaniya rasmiylari: gap hozir ishlatilayotgan \"boshqa algoritmlar\" haqida.", "url": "https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption", "source": "Decrypt orqali"},
+    {"date": "2026-12-03", "actor": "Bruce Schneier", "level": "mish", "title": "\"Ishonchli manba: P-256 buzilgan\"", "detail": "Anonim manbaga tayanadi, tafsilot yo'q. Tasdiqlanmagan.", "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html", "source": "schneier.com"},
+    {"date": "2026-12-02", "actor": "ONCD + NSA + CISA", "level": "rasmiy", "title": "AQSh hukumati qo'shma bayonoti", "detail": "AI modellari ilgari yechilmagan matematik muammolarni yechgan; bu kriptografiyaga \"darhol va keng ko'lamli tahdid emas\". Algoritm nomlanmagan.", "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities", "source": "cisa.gov"},
+    {"date": "2026-12-02", "actor": "NSA", "level": "rasmiy", "title": "PP-26-4956: post-kvantga darhol o'tish", "detail": "Almashtirish ro'yxati: DSA, P-384 va P-521 dan boshqa egrilar, EdDSA, eskirgan DH guruhlari, pairing egrilari. RSA ro'yxatda yo'q. Ildizlar uchun \"RSA 3K yoki P-384\".", "url": "https://postquantum.com/security-pqc/nsa-post-quantum-advisory/", "source": "postquantum.com sharhi (nsa.gov yopiq)"},
+    {"date": "2026-12-02", "actor": "9 kompaniya", "level": "rasmiy", "title": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle", "detail": "Hukumat yo'riqnomasini qo'llab-quvvatlash bayonoti (alohida hujjat).", "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/", "source": "openai.com"},
+    {"date": "2026-11-30", "actor": "Ijtimoiy tarmoqlar", "level": "mish", "title": "\"RSA-2048 buzildi\" mish-mishi", "detail": "X tarmog'ida tarqaldi. Hech bir rasmiy manba tasdiqlamagan, FT va Rob Joyce rad etgan.", "url": "https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/", "source": "BleepingComputer"},
+    {"date": "2026-10-27", "actor": "NIST", "level": "rasmiy", "title": "IR 8547 yakuniy: RSA va ECC 2030 dan keyin eskirgan", "detail": "Endi barcha kalit uzunliklari uchun (qoralamada faqat 112 bit edi). 2035 dan keyin taqiq.", "url": "https://csrc.nist.gov/pubs/ir/8547/final", "source": "csrc.nist.gov"},
+    {"date": "2026-09-19", "actor": "Stephen Weis (Anthropic)", "level": "rasmiy", "title": "Ochiq rekord: 896 bitlik RSA soni ajratildi", "detail": "Claude yordamida, ~2 048 GPU'da ~10 kun. Muallif: RSA-2048 ga ta'sir qilmaydi.", "url": "https://saweis.net/posts/rsa-896.html", "source": "saweis.net"},
+    {"date": "2026-09-03", "actor": "Eric Lu (Cognition)", "level": "rasmiy", "title": "RSA-260 (862 bit) ajratildi", "detail": "Devin AI agenti bilan, ~4 900 GPU-kun. RSA-2048 ga sezilarli ta'sir yo'q.", "url": "https://cognition.com/blog/factoring-rsa-260", "source": "cognition.com"}
+  ],
+  "deadlines": [
+    {"date": "2027-01-01", "what": "AQSh milliy xavfsizlik tizimlari uchun yangi xaridlar CNSA 2.0 ga mos bo'lishi shart", "who": "NSA", "url": "https://postquantum.com/security-pqc/nsa-post-quantum-advisory/"},
+    {"date": "2027-01-13", "what": "GitHub ssh-rsa (SHA-1) imzo turini o'chiradi", "who": "GitHub", "url": "https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/"},
+    {"date": "2027-02-23", "what": "Windows P-256 ildiz sertifikatlariga ishonmaydi", "who": "Microsoft", "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"},
+    {"date": "2027-03-15", "what": "Chrome va Edge P-256 kalitli sertifikat markazlariga ishonmaydi", "who": "Google, Microsoft", "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"},
+    {"date": "2028-12-31", "what": "O'zbekiston: post-kvant shifrlash, imzo va kalit protokolini yaratish rejasi tugashi (PQ-293)", "who": "O'zbekiston", "url": "https://lex.uz/uz/docs/-7067656"},
+    {"date": "2028-12-31", "what": "Buyuk Britaniya: inventarizatsiya va o'tish rejasi tayyor bo'lishi kerak", "who": "UK NCSC", "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"},
+    {"date": "2030-12-31", "what": "AQSh federal tizimlari: post-kvant kalit almashinuvi; Avstraliya: RSA, ECDH, ECDSA dan voz kechish", "who": "EO 14412 · ASD", "url": "https://www.cyber.gov.au/business-government/secure-design/planning-for-post-quantum-cryptography"},
+    {"date": "2031-01-01", "what": "NIST: RSA, ECDSA, EdDSA, DH, ECDH barcha uzunliklarda eskirgan (deprecated)", "who": "NIST IR 8547", "url": "https://csrc.nist.gov/pubs/ir/8547/final"},
+    {"date": "2036-01-01", "what": "NIST: kvantga zaif ochiq kalitli algoritmlar taqiqlanadi", "who": "NIST IR 8547", "url": "https://csrc.nist.gov/pubs/ir/8547/final"}
+  ]
+}
