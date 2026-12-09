@@ -68,20 +68,43 @@ $$('[data-demo]').forEach((d) => demoIO.observe(d));
 const signHost = $('[data-demo="sign"]');
 if (signHost) { demoIO.unobserve(signHost); new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const rsa = $('[data-demo="rsa"]'); if (!rsa.children.length) { demoIO.unobserve(rsa); D.mountRsa(rsa); } D.mountSign(signHost); }, { rootMargin: '400px 0px' }).observe(signHost); }
 
-// ---------- reveal ----------
+// ---------- pipelines: stagger index for CSS packets + build-in on scroll ----------
+$$('[data-pipe]').forEach((p) => $$('.mk-node, .mk-link', p).forEach((el, i) => el.style.setProperty('--i', String(i >> 1))));
+const countUp = (el) => {
+  const to = +el.dataset.count, pre = el.dataset.prefix ? el.dataset.prefix.replace('&lt;', '<') : '';
+  const o = { v: 0 };
+  gsap.to(o, { v: to, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = pre + grp(Math.round(o.v)); } });
+};
 if (motionOK()) {
+  const build = (p) => {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const parts = $$('.mk-node, .mk-link, .mk-merge, .mk-rec, .mk-eq-row, .mk-mx-r, .mk-facts > div, .mk-sizes > div, .mk-use, .mk-uz-facts > div', p);
+    tl.from(parts, { opacity: 0, y: 18, scale: 0.9, duration: 0.55, stagger: 0.09 });
+    const bars = $$('.mk-rec i, .mk-sizes i', p);
+    if (bars.length) tl.from(bars, { scaleX: 0, transformOrigin: 'left', duration: 1, stagger: 0.08, ease: 'power2.out' }, 0.2);
+    $$('[data-count]', p).forEach(countUp);
+  };
   const rv = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { rv.unobserve(e.target); gsap.to(e.target, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }); }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  $$('.mk-reveal').forEach((el) => { gsap.set(el, { opacity: 0, y: 28 }); rv.observe(el); });
+    for (const e of entries) if (e.isIntersecting) { rv.unobserve(e.target); build(e.target); }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  $$('[data-pipe]').forEach((p) => rv.observe(p));
+  const hv = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { hv.unobserve(e.target); gsap.from($$('.mk-num, h2, .mk-one', e.target), { opacity: 0, y: 26, duration: 0.8, stagger: 0.08, ease: 'power3.out' }); }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  $$('.mk-ch .mk-head').forEach((h) => hv.observe(h));
   gsap.from('.mk-hero-copy > *', { opacity: 0, y: 24, duration: 1, stagger: 0.09, ease: 'power3.out', delay: 0.15 });
+  gsap.from('.mk-journey li', { opacity: 0, y: 20, scale: 0.7, duration: 0.6, stagger: 0.06, ease: 'back.out(2)', delay: 0.7 });
 }
 
 // ---------- status tracker ----------
 const STATUS = {
   ok: ['Xavfsiz', 'mk-s-ok'], watch: ['Kuzatuvda', 'mk-s-watch'], legacy: ['Eskiryapti', 'mk-s-legacy'], risk: ['Shubha ostida', 'mk-s-risk'], broken: ['Buzilgan', 'mk-s-broken'],
 };
-const LEVEL = { rasmiy: ['Rasmiy manba', 'mk-l-off'], matbuot: ['Matbuot', 'mk-l-press'], mish: ['Tasdiqlanmagan', 'mk-l-rumor'] };
+const LEVEL = { rasmiy: ['Rasmiy manba', 'mk-l-off', 'shield'], matbuot: ['Matbuot', 'mk-l-press', 'news'], mish: ['Tasdiqlanmagan', 'mk-l-rumor', 'alert'] };
+const TONE = { ok: 'var(--pq)', watch: 'var(--opt)', legacy: 'var(--warn)', risk: '#ff9b3d', broken: 'var(--bad)' };
+const SICON = { ok: 'shield', watch: 'eye', legacy: 'clock', risk: 'alert', broken: 'boom' };
+const FICON = { rsa: 'unlock', ecc: 'curve', pqc: 'grid', sym: 'hash' };
+const ic = (n) => `<svg class="mk-ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const dayMs = 864e5;
 const OYLAR = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
 const fmtDate = (s) => { const [y, mo, d] = s.split('-').map(Number); return `${d}-${OYLAR[mo - 1]} ${y}`; };
@@ -89,18 +112,29 @@ const grp = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
 fetch('../data/holat.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
   $('#mk-updated').textContent = fmtDate(d.updated);
-  // algorithms board
+  // status distribution bar
+  const order = ['ok', 'watch', 'legacy', 'risk', 'broken'];
+  const counts = Object.fromEntries(order.map((k) => [k, d.algorithms.filter((a) => a.status === k).length]));
+  $('#mk-summary').innerHTML = order.filter((k) => counts[k]).map((k) => `<div class="${STATUS[k][1]}" style="--n:${counts[k]};--tone:${TONE[k]}" title="${STATUS[k][0]}: ${counts[k]}">${ic(SICON[k])}<b>${counts[k]}</b><span>${STATUS[k][0]}</span></div>`).join('');
+  if (motionOK()) gsap.from('#mk-summary div', { scaleX: 0, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' });
+  // algorithms board: icon + status first, details folded
   const board = $('#mk-board');
   board.innerHTML = d.algorithms.map((a) => {
     const [label, cls] = STATUS[a.status];
     return `<article class="mk-alg ${cls}" data-family="${esc(a.family)}">
-      <header><h4>${esc(a.name)}</h4><span class="mk-pill">${label}</span></header>
-      <p class="mk-alg-use">${esc(a.use)}</p>
-      <dl><div><dt>Klassik hujum</dt><dd>${esc(a.classical)}</dd></div><div><dt>Kvant hujum</dt><dd>${esc(a.quantum)}</dd></div></dl>
-      <p class="mk-alg-note">${esc(a.note)}</p>
-      ${a.sources?.length ? `<p class="mk-src">${a.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</p>` : ''}
+      <header><i>${ic(FICON[a.family] || 'lock')}</i><div><h4>${esc(a.name)}</h4><span class="mk-pill">${ic(SICON[a.status])} ${label}</span></div></header>
+      <p class="mk-alg-note">${esc(a.use)}</p>
+      <details class="mk-deep"><summary>Batafsil</summary><div>
+        <dl><div><dt>${ic('terminal')} Klassik hujum</dt><dd>${esc(a.classical)}</dd></div><div><dt>${ic('atom')} Kvant hujum</dt><dd>${esc(a.quantum)}</dd></div></dl>
+        <p class="mk-alg-note">${esc(a.note)}</p>
+        ${a.sources?.length ? `<p class="mk-src">${a.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</p>` : ''}
+      </div></details>
     </article>`;
   }).join('');
+  if (motionOK()) {
+    const bo = new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); gsap.from('.mk-alg', { opacity: 0, y: 24, rotateX: -25, duration: 0.6, stagger: 0.05, ease: 'power3.out' }); }, { rootMargin: '0px 0px -10% 0px' });
+    bo.observe(board);
+  }
   $$('[data-filter]').forEach((b) => b.addEventListener('click', () => {
     $$('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const f = b.dataset.filter;
@@ -109,18 +143,24 @@ fetch('../data/holat.json', { cache: 'no-cache' }).then((r) => r.json()).then((d
   // timeline
   const tl = $('#mk-timeline');
   tl.innerHTML = d.events.map((e) => {
-    const [lab, cls] = LEVEL[e.level];
-    return `<li class="mk-ev ${cls}"><time datetime="${esc(e.date)}">${fmtDate(e.date)}</time>
-      <div><p class="mk-ev-meta"><b>${esc(e.actor)}</b><span class="mk-pill">${lab}</span></p><h4>${esc(e.title)}</h4><p>${esc(e.detail)}</p>
-      ${e.url ? `<a class="mk-src" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.source || 'Manba')}</a>` : ''}</div></li>`;
+    const [lab, cls, icon] = LEVEL[e.level];
+    return `<li class="mk-ev ${cls}"><i title="${lab}">${ic(icon)}</i><details>
+      <summary><time datetime="${esc(e.date)}">${fmtDate(e.date)} · ${esc(e.actor)}</time><b>${esc(e.title)}</b></summary>
+      <p>${esc(e.detail)}</p><span class="mk-pill">${lab}</span>
+      ${e.url ? ` <a class="mk-src" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.source || 'Manba')}</a>` : ''}</details></li>`;
   }).join('');
-  // deadlines with countdown
+  // deadlines: countdown + bar of time left over a 10-year horizon
   const now = Date.now();
   $('#mk-deadlines').innerHTML = d.deadlines.map((x) => {
     const days = Math.ceil((new Date(`${x.date}T00:00:00`) - now) / dayMs);
-    const when = days > 0 ? `${grp(days)} kun qoldi` : 'kuchga kirgan';
-    return `<li class="${days <= 0 ? 'mk-past' : days < 400 ? 'mk-soon' : ''}"><b class="mk-cd">${when}</b><time>${fmtDate(x.date)}</time><span>${esc(x.what)}</span><em>${esc(x.who)}</em>${x.url ? `<a class="mk-src" href="${esc(x.url)}" target="_blank" rel="noopener">manba</a>` : ''}</li>`;
+    const when = days > 0 ? `${grp(days)} kun` : 'kuchda';
+    const p = Math.max(0.02, Math.min(1, days / 3650)).toFixed(3);
+    return `<li class="${days <= 0 ? 'mk-past' : days < 400 ? 'mk-soon' : ''}"><i>${ic(days < 400 ? 'hourglass' : 'calendar')}</i><b class="mk-cd">${when}</b><span>${esc(x.what)} <em>· ${fmtDate(x.date)} · ${esc(x.who)}</em>${x.url ? ` <a class="mk-src" href="${esc(x.url)}" target="_blank" rel="noopener">manba</a>` : ''}</span><div class="mk-dl-bar"><s style="--p:${p}"></s></div></li>`;
   }).join('');
+  if (motionOK()) {
+    const dl = new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); gsap.from('.mk-dl-bar s', { scaleX: 0, duration: 1.4, stagger: 0.06, ease: 'power2.out' }); gsap.from('.mk-ev', { opacity: 0, x: -20, duration: 0.5, stagger: 0.04, ease: 'power3.out' }); }, { rootMargin: '0px 0px -10% 0px' });
+    dl.observe($('#mk-deadlines'));
+  }
 }).catch(() => { $('#mk-board').innerHTML = '<p class="mk-note">Holat ma\'lumotini yuklab bo\'lmadi. Sahifani yangilang.</p>'; });
 
 // ---------- checklists (stored only in this browser) ----------

@@ -191,7 +191,10 @@ export function mountMorph({ canvas, motion = true, theme = 'dark' }) {
     uni.uA2.value.setHex(COLORS[name][0]); uni.uB2.value.setHex(COLORS[name][1]);
     current = name;
     tween?.kill();
-    if (motion) { uni.uMix.value = 0; tween = gsap.to(uni.uMix, { value: 1, duration: 2.1, ease: 'power2.inOut' }); }
+    if (motion) {
+      uni.uMix.value = 0; tween = gsap.to(uni.uMix, { value: 1, duration: 2.1, ease: 'power2.inOut' });
+      gsap.fromTo(group.scale, { x: 0.82, y: 0.82, z: 0.82 }, { x: 1, y: 1, z: 1, duration: 2.1, ease: 'elastic.out(1, 0.6)', overwrite: true });
+    }
     else uni.uMix.value = 1;
     wake();
   }
@@ -232,9 +235,12 @@ export function mountMorph({ canvas, motion = true, theme = 'dark' }) {
     timer.update(now);
     const t = timer.getElapsed();
     uni.uTime.value = motion ? t : 0;
-    const spin = motion ? t * 0.07 : 0.5;
+    // scroll drives the turn so the shape visibly travels with the reader
+    const sc = motion ? scrollY / Math.max(1, innerHeight) : 0;
+    const spin = motion ? t * 0.07 + sc * 0.55 : 0.5;
     group.rotation.y += (spin + pointer.x * 0.6 - group.rotation.y) * (motion ? 0.08 : 1);
-    group.rotation.x += (pointer.y * 0.25 + 0.08 - group.rotation.x) * (motion ? 0.08 : 1);
+    group.rotation.x += (pointer.y * 0.25 + 0.08 + Math.sin(sc * 0.9) * 0.18 - group.rotation.x) * (motion ? 0.08 : 1);
+    group.rotation.z = motion ? Math.sin(sc * 0.45) * 0.12 : 0;
     renderer.render(scene, camera);
     if (motion || ++idleFrames < 3) raf = requestAnimationFrame(frame);
   }
